@@ -1,0 +1,43 @@
+<article class="uipath-reference" id="uipath-orchestrator">
+    <div class="uipath-page-header">
+        <span class="uipath-kicker">UiPath Automation / Orchestrator Basics</span>
+        <h1>Orchestrator Basics</h1>
+        <p>Folders, processes, jobs, logs, assets и basic incident triage.</p>
+    </div>
+    <nav class="uipath-index">
+        <a href="#uipath-orchestrator-areas">Основни области</a>
+        <a href="#uipath-orchestrator-triage">Incident triage</a>
+    </nav>
+
+    <section id="uipath-orchestrator-areas" class="uipath-section">
+        <h2>Основни области</h2>
+        <div class="uipath-table-wrap">
+            <table class="uipath-table">
+                <thead><tr><th>Area</th><th>Meaning / use</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Folders</strong></td><td>Организация на processes и permissions.</td></tr>
+                    <tr><td><strong>Processes / Packages</strong></td><td>Published automation и неговата версия.</td></tr>
+                    <tr><td><strong>Jobs</strong></td><td>Execution status, start/end и machine/account context.</td></tr>
+                    <tr><td><strong>Logs</strong></td><td>Diagnostic events и error messages.</td></tr>
+                    <tr><td><strong>Assets</strong></td><td>Shared configuration и secure credentials където е поддържано.</td></tr>
+                    <tr><td><strong>Storage Buckets</strong></td><td>Input/output и artifacts според configuration.</td></tr>
+                    <tr><td><strong>Triggers</strong></td><td>Scheduled/event-driven starts.</td></tr>
+                    <tr><td><strong>Screenshots/Recordings</strong></td><td>Troubleshooting evidence само когато е enabled и authorized.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="uipath-orchestrator-triage" class="uipath-section">
+        <h2>Incident triage</h2>
+        <ol class="uipath-checklist">
+            <li>Провери правилната Folder и Process.</li>
+            <li>Отвори Job status и timeline.</li>
+            <li>Прегледай Logs и safe exception context.</li>
+            <li>Използвай authorized screenshots/recordings само ако са разрешени.</li>
+            <li>Провери свързания asset/configuration, без да показваш secret values.</li>
+            <li>Fix и test; document resolution без tenant, account или internal details.</li>
+        </ol>
+        <div class="uipath-callout"><strong>Public-site rule:</strong> Не публикувай real incident, tenant, account, asset или operational details в Personal Knowledge Hub.</div>
+    </section>
+</article>

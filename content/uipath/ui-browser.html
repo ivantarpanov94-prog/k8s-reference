@@ -1,0 +1,60 @@
+<article class="uipath-reference" id="uipath-ui-browser">
+    <div class="uipath-page-header">
+        <span class="uipath-kicker">UiPath Automation / UI &amp; Browser Automation</span>
+        <h1>UI &amp; Browser Automation</h1>
+        <p>Selectors, input modes и основни UI activities.</p>
+    </div>
+    <nav class="uipath-index">
+        <a href="#uipath-ui-activities">Activities</a>
+        <a href="#uipath-selectors">Selectors</a>
+        <a href="#uipath-input-modes">Input modes</a>
+    </nav>
+
+    <section id="uipath-ui-activities" class="uipath-section">
+        <h2>Основни activities</h2>
+        <div class="uipath-table-wrap">
+            <table class="uipath-table">
+                <thead><tr><th>Activity</th><th>Purpose</th><th>Tip</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Use Application/Browser</strong></td><td>Свързва UI actions с приложение/tab.</td><td>Провери scope и input mode.</td></tr>
+                    <tr><td><strong>Click</strong></td><td>Натиска button/link.</td><td>Потвърди реалния effect, ако property е налично.</td></tr>
+                    <tr><td><strong>Type Into</strong></td><td>Въвежда текст.</td><td>Използвай dynamic values и Empty field/clear only при нужда.</td></tr>
+                    <tr><td><strong>Select Item</strong></td><td>Избира dropdown item.</td><td>Текстът трябва да съвпада с опцията.</td></tr>
+                    <tr><td><strong>Get Text</strong></td><td>Прочита UI текст.</td><td>Провери target и output.</td></tr>
+                    <tr><td><strong>Check App State</strong></td><td>Разклонява според appearance/disappearance.</td><td>Предпочитай пред сляп Delay.</td></tr>
+                    <tr><td><strong>App/Web Recorder</strong></td><td>Създава първа версия на UI actions.</td><td>Проверявай hardcoded values, duplicate clicks и selectors.</td></tr>
+                    <tr><td><strong>Table Extraction</strong></td><td>Извлича структурирани данни.</td><td>Провери pagination и completeness.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="uipath-selectors" class="uipath-section">
+        <h2>Selectors и troubleshooting</h2>
+        <ul class="uipath-list">
+            <li><strong>Strict selector:</strong> конкретни атрибути.</li>
+            <li><strong>Fuzzy selector:</strong> допуска вариации.</li>
+            <li><strong>Anchor:</strong> близък ориентир за нестабилен target.</li>
+            <li><strong>Validate:</strong> проверява дали target се разпознава.</li>
+        </ul>
+        <p>При <code>Element not found</code>: провери application/tab, target visibility, selector и anchor, timeout, extension/mode и popup overlays.</p>
+    </section>
+
+    <section id="uipath-input-modes" class="uipath-section">
+        <h2>Input modes</h2>
+        <div class="activity-grid">
+            <article class="activity-card"><h3>Hardware Events</h3><p>Реални mouse/keyboard events. Foreground, не е background.</p></article>
+            <article class="activity-card"><h3>Simulate</h3><p>Бърз background подход при поддържаните applications. Не винаги поддържа hotkeys.</p></article>
+            <article class="activity-card"><h3>Chromium API</h3><p>Chrome/Edge web elements в background. Не работи с browser chrome/non-page popups.</p></article>
+            <article class="activity-card"><h3>Window Messages</h3><p>Предимно desktop applications; background където се поддържа.</p></article>
+        </div>
+        <p>Browser extension може да е необходим за някои extension-based scenarios. За локални HTML файлове понякога се налага Allow access to file URLs; в различни modes може да не е задължителна.</p>
+    </section>
+
+    <footer class="source-links">
+        <strong>Official sources</strong>
+        <a href="https://docs.uipath.com/activities/other/latest/ui-automation/input-methods" target="_blank" rel="noopener noreferrer">UI Input Methods</a>
+        <a href="https://docs.uipath.com/activities/other/latest/ui-automation/chromium-api" target="_blank" rel="noopener noreferrer">Chromium API</a>
+        <a href="https://docs.uipath.com/activities/other/latest/ui-automation/ui-activities-properties" target="_blank" rel="noopener noreferrer">UI Activities Properties</a>
+    </footer>
+</article>

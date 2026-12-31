@@ -13,6 +13,7 @@ A modular static reference library for technical knowledge and learning notes.
 - Repository-backed Markdown notes can be added under `content/notes/` and registered in `content/index.json`
 - Global search indexes titles, tags, categories, and full note content with highlighted result snippets
 - The Git reference includes local repository setup, GitLab SSH workflow, clone/pull/fetch/rebase, branches, conflicts, and rollback
+- UiPath Automation includes 11 reference modules: getting started, Studio interface, variables, logic, Excel/CSV, UI/browser, Outlook, Word/files, debugging, best practices and Orchestrator
 
 ## Run locally
 

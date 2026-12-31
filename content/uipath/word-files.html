@@ -1,0 +1,44 @@
+<article class="uipath-reference" id="uipath-word-files">
+    <div class="uipath-page-header">
+        <span class="uipath-kicker">UiPath Automation / Word &amp; File Automation</span>
+        <h1>Word &amp; File Automation</h1>
+        <p>Шаблони в Word, replacements, PDF export и безопасно управление на файлове.</p>
+    </div>
+    <nav class="uipath-index">
+        <a href="#uipath-word">Word</a>
+        <a href="#uipath-files">Files</a>
+    </nav>
+
+    <section id="uipath-word" class="uipath-section">
+        <h2>Word activities</h2>
+        <div class="uipath-table-wrap">
+            <table class="uipath-table">
+                <thead><tr><th>Activity</th><th>What it does</th><th>Common mistake</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Word Application Scope</strong></td><td>Свързва automation с Word template.</td><td>Неизпълним или грешен template path.</td></tr>
+                    <tr><td><strong>Replace Text</strong></td><td>Replace точни placeholder values.</td><td>Hidden spaces или mismatch в placeholder.</td></tr>
+                    <tr><td><strong>Add Picture</strong></td><td>Вмъква изображение, често спрямо bookmark.</td><td>Погрешно bookmark или image path.</td></tr>
+                    <tr><td><strong>Append Text</strong></td><td>Добавя текст към документа.</td><td>Непотвърден append position.</td></tr>
+                    <tr><td><strong>Save Document As</strong></td><td>Създава copy.</td><td>Overwrite или грешна destination.</td></tr>
+                    <tr><td><strong>Save Document as PDF</strong></td><td>Експортира PDF.</td><td>Изпълнение преди последните промени да са запазени.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="uipath-files" class="uipath-section">
+        <h2>File activities</h2>
+        <div class="activity-grid">
+            <article class="activity-card"><h3>For Each File in Folder</h3><p>Обхожда файлове; провери filters и subfolders според версията.</p></article>
+            <article class="activity-card"><h3>Folder Exists / Create Folder</h3><p>Проверява destination и създава папка преди Move File.</p></article>
+            <article class="activity-card"><h3>Rename File / Move File</h3><p>Проверете source, destination и conflict behavior.</p></article>
+            <article class="activity-card"><h3>Compress/Zip Files</h3><p>Архивира файлове или папка; провери overwrite.</p></article>
+        </div>
+        <div class="uipath-callout"><strong>Съвет:</strong> Дръж reusable paths в variables и избягвай hardcoded paths. Използвай безопасна конструкция като <code>Path.Combine</code>, когато е подходяща.</div>
+    </section>
+
+    <footer class="source-links">
+        <strong>Official source</strong>
+        <a href="https://docs.uipath.com/activities/other/latest/productivity" target="_blank" rel="noopener noreferrer">UiPath Productivity Activities</a>
+    </footer>
+</article>

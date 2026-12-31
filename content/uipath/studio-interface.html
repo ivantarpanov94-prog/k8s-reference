@@ -1,0 +1,57 @@
+<article class="uipath-reference" id="uipath-studio-interface">
+    <div class="uipath-page-header">
+        <span class="uipath-kicker">UiPath Automation / Studio Interface</span>
+        <h1>Studio Interface</h1>
+        <p>Кратък речник на основните елементи в Studio и StudioX.</p>
+    </div>
+
+    <nav class="uipath-index" aria-label="Studio Interface index">
+        <a href="#uipath-ui-dictionary">UI dictionary</a>
+        <a href="#uipath-expression-modes">Expression modes</a>
+    </nav>
+
+    <section id="uipath-ui-dictionary" class="uipath-section">
+        <h2>UI dictionary</h2>
+        <div class="uipath-table-wrap">
+            <table class="uipath-table">
+                <thead><tr><th>Element</th><th>Какво прави</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Activities</strong></td><td>Намиране на готови actions по име.</td></tr>
+                    <tr><td><strong>Designer</strong></td><td>Подреждане на действията в правилния ред и Scope.</td></tr>
+                    <tr><td><strong>Plus (+)</strong></td><td>Добавяне на Activity или избор на resource/variable според контекста.</td></tr>
+                    <tr><td><strong>Data Manager</strong></td><td>Variables, arguments и resources.</td></tr>
+                    <tr><td><strong>Properties</strong></td><td>Настройки на избраната Activity.</td></tr>
+                    <tr><td><strong>Output</strong></td><td>Логове, предупреждения и грешки.</td></tr>
+                    <tr><td><strong>Project Notebook</strong></td><td>Excel-based помощни формули в StudioX.</td></tr>
+                    <tr><td><strong>Indicate in Excel</strong></td><td>Посочване на cell/диапазон и Confirm.</td></tr>
+                    <tr><td><strong>Indicate target</strong></td><td>Посочване на UI елемент в приложение или браузър.</td></tr>
+                    <tr><td><strong>Validate</strong></td><td>Проверка дали target или selector се разпознава.</td></tr>
+                    <tr><td><strong>Disable Activity</strong></td><td>Временно изключва действие от изпълнение.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="uipath-expression-modes" class="uipath-section">
+        <h2>Expression Editor срещу Text Builder</h2>
+        <div class="activity-grid">
+            <article class="activity-card">
+                <h3>Text Builder</h3>
+                <p><strong>When to use:</strong> За обикновен текст.</p>
+                <p><strong>Common mistake:</strong> Да се въвеждат VB кавички като част от текста без нужда.</p>
+            </article>
+            <article class="activity-card">
+                <h3>Expression Editor</h3>
+                <p><strong>When to use:</strong> За variables, functions и VB.NET expressions.</p>
+                <pre><code>DateTime.Now.ToString("yyyy-MM-dd")</code></pre>
+                <p><strong>Важно:</strong> String literals в Expression Editor използват кавички.</p>
+            </article>
+        </div>
+        <p>Разликата между двата режима може да е UI-labelled differently според пакета или версията; проверявай поставения контекст на property/field.</p>
+    </section>
+
+    <footer class="source-links">
+        <strong>Official source</strong>
+        <a href="https://docs.uipath.com/studiox/standalone/2024.10/user-guide/automation-basics" target="_blank" rel="noopener noreferrer">StudioX Automation Basics 2024.10</a>
+    </footer>
+</article>

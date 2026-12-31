@@ -383,6 +383,41 @@ button {
     line-height: 1.55;
 }
 
+.editor-toolbar {
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.editor-tool-btn {
+    min-height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 10px;
+    background: var(--surface-raised);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.editor-tool-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.editor-paste-hint {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.markdown-preview img,
+.markdown-document img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
@@ -709,6 +744,170 @@ button {
     border-color: rgba(220, 38, 38, 0.28);
 }
 
+.uipath-reference {
+    max-width: 980px;
+}
+
+.uipath-page-header {
+    margin-bottom: 20px;
+}
+
+.uipath-page-header h1 {
+    margin: 4px 0 8px;
+    font-size: clamp(28px, 4vw, 38px);
+    letter-spacing: -0.035em;
+}
+
+.uipath-page-header p {
+    max-width: 760px;
+    margin: 0;
+    color: var(--text-muted);
+}
+
+.uipath-kicker {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.uipath-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 24px;
+}
+
+.uipath-index a {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 10px;
+    background: var(--surface);
+    color: var(--primary);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.uipath-index a:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.uipath-section {
+    scroll-margin-top: 90px;
+    margin: 18px 0 28px;
+}
+
+.uipath-section h2 {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+}
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.activity-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    background: var(--surface);
+}
+
+.activity-card h3 {
+    margin: 0 0 8px;
+    color: var(--primary);
+    font-size: 16px;
+}
+
+.activity-card p {
+    margin: 6px 0;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.activity-card pre {
+    margin: 8px 0;
+}
+
+.uipath-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+.uipath-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.uipath-table th,
+.uipath-table td {
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.uipath-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.uipath-table th {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.uipath-callout {
+    border-left: 4px solid var(--primary);
+    border-radius: 6px;
+    margin: 12px 0;
+    padding: 10px 12px;
+    background: var(--primary-soft);
+}
+
+.uipath-list,
+.uipath-steps,
+.uipath-checklist {
+    margin: 8px 0 0;
+    padding-left: 22px;
+}
+
+.uipath-list li,
+.uipath-steps li,
+.uipath-checklist li {
+    margin: 7px 0;
+}
+
+.source-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid var(--border);
+    margin-top: 30px;
+    padding-top: 14px;
+}
+
+.source-links a {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 9px;
+    color: var(--primary);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.source-links a:hover {
+    background: var(--primary-soft);
+}
+
 .markdown-document {
     height: auto;
     max-width: 860px;
@@ -1002,5 +1201,14 @@ pre {
 
     .setting-row {
         align-items: flex-start;
+    }
+
+    .activity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .uipath-index {
+        display: grid;
+        grid-template-columns: 1fr;
     }
 }

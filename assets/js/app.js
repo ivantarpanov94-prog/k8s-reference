@@ -17,6 +17,8 @@ function getCustomNote(moduleId) {
 
 function renderInlineMarkdown(value) {
     let html = escapeHtml(value);
+    html = html.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,
+        '<img src="$2" alt="$1" loading="lazy">');
     html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
     html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     html = html.replace(/\*([^*]+)\*/g, "<em>$1</em>");
@@ -186,6 +188,7 @@ function textToPlainText(value, contentType = "text") {
             .trim();
     }
     return stripMarkdownFrontmatter(value)
+        .replace(/!\[[^\]]*\]\(data:[^)]+\)/gi, " image ")
         .replace(/```[\w-]*|```/g, " ")
         .replace(/[#>*_`()\[\]]/g, " ")
         .replace(/\s+/g, " ")
@@ -850,6 +853,50 @@ document.getElementById("note-markdown").addEventListener("input", (event) => {
     document.getElementById("markdown-preview").innerHTML = renderMarkdown(event.target.value);
 });
 
+function insertImageMarkdown(file) {
+    if (!file || !file.type.startsWith("image/")) {
+        window.alert("Please choose an image file.");
+        return;
+    }
+    if (file.size > 1_500_000) {
+        window.alert("The image is too large. Choose an image smaller than 1.5 MB.");
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+        const textarea = document.getElementById("note-markdown");
+        const safeName = file.name.replace(/[\[\]()]/g, "-");
+        const markdown = `![${safeName}](${reader.result})`;
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        textarea.setRangeText(markdown, start, end, "end");
+        textarea.dispatchEvent(new Event("input", { bubbles: true }));
+        textarea.focus();
+    };
+    reader.readAsDataURL(file);
+}
+
+document.getElementById("add-image").addEventListener("click", () => {
+    document.getElementById("note-image-file").click();
+});
+
+document.getElementById("note-image-file").addEventListener("change", (event) => {
+    const file = event.target.files?.[0];
+    if (file) insertImageMarkdown(file);
+    event.target.value = "";
+});
+
+document.getElementById("note-markdown").addEventListener("paste", (event) => {
+    const imageItem = Array.from(event.clipboardData?.items || [])
+        .find((item) => item.type.startsWith("image/"));
+    if (!imageItem) return;
+
+    event.preventDefault();
+    const file = imageItem.getAsFile();
+    if (file) insertImageMarkdown(file);
+});
+
 document.getElementById("note-form").addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -877,7 +924,12 @@ document.getElementById("note-form").addEventListener("submit", (event) => {
     const nextNotes = editingId
         ? notes.map((item) => item.id === editingId ? note : item)
         : [note, ...notes];
-    writeStoredList("knowledge-notes", nextNotes);
+    try {
+        writeStoredList("knowledge-notes", nextNotes);
+    } catch (error) {
+        window.alert("The note or image is too large for local browser storage. Use a smaller image.");
+        return;
+    }
     downloadMarkdown(note);
 
     const dialog = document.getElementById("note-dialog");

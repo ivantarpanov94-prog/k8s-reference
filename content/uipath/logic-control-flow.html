@@ -1,0 +1,62 @@
+<article class="uipath-reference" id="uipath-logic-control-flow">
+    <div class="uipath-page-header">
+        <span class="uipath-kicker">UiPath Automation / Logic &amp; Control Flow</span>
+        <h1>Logic &amp; Control Flow</h1>
+        <p>Разклонения, цикли и надеждно обработване на грешки.</p>
+    </div>
+    <nav class="uipath-index">
+        <a href="#uipath-flow-activities">Activities</a>
+        <a href="#uipath-flow-errors">Error handling</a>
+        <a href="#uipath-flow-example">Кратък пример</a>
+    </nav>
+
+    <section id="uipath-flow-activities" class="uipath-section">
+        <h2>Основни activities</h2>
+        <div class="uipath-table-wrap">
+            <table class="uipath-table">
+                <thead><tr><th>Activity</th><th>Кога да се използва</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>If</strong></td><td>Два клона според Boolean условие.</td></tr>
+                    <tr><td><strong>Switch</strong></td><td>Няколко клона по стойност.</td></tr>
+                    <tr><td><strong>For Each</strong></td><td>Обхождане на collection.</td></tr>
+                    <tr><td><strong>For Each Row in Data Table</strong></td><td>Редове в DataTable.</td></tr>
+                    <tr><td><strong>For Each Excel Row</strong></td><td>Редове от Excel resource.</td></tr>
+                    <tr><td><strong>While</strong></td><td>Повтаря, докато условието е True.</td></tr>
+                    <tr><td><strong>Do While</strong></td><td>Изпълнява поне веднъж, после проверява.</td></tr>
+                    <tr><td><strong>Break</strong></td><td>Излиза от цикъл.</td></tr>
+                    <tr><td><strong>Continue</strong></td><td>Пропуска остатъка от текущата итерация.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="uipath-flow-errors" class="uipath-section">
+        <h2>Try Catch и Retry Scope</h2>
+        <div class="activity-grid">
+            <article class="activity-card">
+                <h3>Try Catch</h3>
+                <p><strong>What it does:</strong> Прихваща зададени exceptions.</p>
+                <p><strong>Important:</strong> Log Message трябва да има безопасен контекст, без secrets или лични данни.</p>
+                <p><strong>Common mistake:</strong> <code>ContinueOnError=True</code> може да предотврати Catch да получи exception.</p>
+            </article>
+            <article class="activity-card">
+                <h3>Retry Scope</h3>
+                <p><strong>When to use:</strong> Ограничен автоматичен retry при неуспех.</p>
+                <p><strong>Important:</strong> Преди retry потвърди дали предишното действие вече е успяло.</p>
+                <p><strong>Common mistake:</strong> Blind retry при submit/send/write може да дублира резултат.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="uipath-flow-example" class="uipath-section">
+        <h2>Кратък пример</h2>
+        <p>Ако редът е празен, пропусни го само след проверка дали данните позволяват празни междинни редове. След submit потвърди резултата преди да преминеш напред.</p>
+        <div class="uipath-callout"><strong>Не използвай Break</strong> като предположение, че празният ред винаги означава край на данните.</div>
+    </section>
+
+    <footer class="source-links">
+        <strong>Official sources</strong>
+        <a href="https://docs.uipath.com/activities/other/latest/workflow/try-catch" target="_blank" rel="noopener noreferrer">Try Catch</a>
+        <a href="https://docs.uipath.com/activities/other/latest/workflow/retry-scope" target="_blank" rel="noopener noreferrer">Retry Scope</a>
+    </footer>
+</article>

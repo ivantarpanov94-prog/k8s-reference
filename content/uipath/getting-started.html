@@ -1,0 +1,64 @@
+<article class="uipath-reference" id="uipath-getting-started">
+    <div class="uipath-page-header">
+        <span class="uipath-kicker">UiPath Automation / Getting Started</span>
+        <h1>Getting Started</h1>
+        <p>Основни понятия, избор на подходяща автоматизация и първи workflow в Studio или StudioX.</p>
+    </div>
+
+    <nav class="uipath-index" aria-label="Getting Started index">
+        <a href="#uipath-terms">Основни понятия</a>
+        <a href="#uipath-first-project">Първи проект</a>
+        <a href="#uipath-task-choice">Избор на задача</a>
+    </nav>
+
+    <section id="uipath-terms" class="uipath-section">
+        <h2>Основни понятия</h2>
+        <div class="activity-grid">
+            <article class="activity-card">
+                <h3>UiPath Studio / StudioX</h3>
+                <p><strong>What it does:</strong> Среда за изграждане и тестване на workflows.</p>
+                <p><strong>When to use:</strong> Когато разработваш или поддържаш automation process.</p>
+                <p><strong>Важно:</strong> Не смесвай Windows, Windows-Legacy и Cross-platform примери без проверка на съвместимостта.</p>
+            </article>
+            <article class="activity-card">
+                <h3>UiPath Assistant</h3>
+                <p><strong>What it does:</strong> Стартира предоставени автоматизации за потребителя.</p>
+                <p><strong>Common mistake:</strong> Да се търси Studio логика, когато накрая процесът се стартира през Assistant.</p>
+            </article>
+            <article class="activity-card">
+                <h3>Orchestrator</h3>
+                <p><strong>What it does:</strong> Управлява processes, jobs, logs, assets и permissions.</p>
+                <p><strong>When to use:</strong> При централизирано стартиране, scheduling и production monitoring.</p>
+            </article>
+            <article class="activity-card">
+                <h3>Activity и Scope</h3>
+                <p><strong>What it does:</strong> Activity изпълнява действие; Scope задава resource контекст като Excel файл или браузър.</p>
+                <p><strong>Common mistake:</strong> UI or Excel activity извън правилния Scope.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="uipath-first-project" class="uipath-section">
+        <h2>Първи проект</h2>
+        <ol class="uipath-steps">
+            <li>Home → New → Blank Task; имената и етикетите могат да се различават по версия.</li>
+            <li>Избери име, местоположение и compatibility mode според изискванията.</li>
+            <li>Добави Activities и подреди действията в правилния Scope.</li>
+            <li>Използвай Run или Debug и провери Output и реалния резултат.</li>
+        </ol>
+    </section>
+
+    <section id="uipath-task-choice" class="uipath-section">
+        <h2>Избор на задача</h2>
+        <p>Добра първа автоматизация е повтаряща се, цифрова, основана на ясни правила, достатъчно честа и с проверим резултат.</p>
+        <div class="uipath-callout">
+            <strong>Подход:</strong> опиши HumanPath — какво правиш ръчно — и RobotPath — конкретните robot steps.
+        </div>
+        <p>Предпочитай специализирани Excel, Outlook или Word activities или поддържан API пред UI automation, ако такъв е наличен. Не автоматизирай решения, които изискват неописана човешка преценка.</p>
+    </section>
+
+    <footer class="source-links">
+        <strong>Official source</strong>
+        <a href="https://docs.uipath.com/studiox/standalone/2024.10/user-guide/automation-basics" target="_blank" rel="noopener noreferrer">StudioX Automation Basics 2024.10</a>
+    </footer>
+</article>

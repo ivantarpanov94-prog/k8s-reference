@@ -1,0 +1,55 @@
+<article class="uipath-reference" id="uipath-best-practices">
+    <div class="uipath-page-header">
+        <span class="uipath-kicker">UiPath Automation / Best Practices</span>
+        <h1>Best Practices</h1>
+        <p>Първия надежден automation checklist — от анализ до rerun сценарии.</p>
+    </div>
+    <nav class="uipath-index">
+        <a href="#uipath-reliable-checklist">Reliable checklist</a>
+        <a href="#uipath-test-matrix">Test matrix</a>
+        <a href="#uipath-security">Security</a>
+    </nav>
+
+    <section id="uipath-reliable-checklist" class="uipath-section">
+        <h2>Преди и по време на разработка</h2>
+        <ol class="uipath-checklist">
+            <li>Опиши input, output, owner и success criteria.</li>
+            <li>Създай HumanPath и RobotPath; една decision на step.</li>
+            <li>Предпочитай dedicated activities/API пред fragile UI clicks.</li>
+            <li>Валидирай schema, headers, nulls, empty rows и date formats.</li>
+            <li>Пази reusable paths/settings в variables, не в credentials.</li>
+            <li>Използвай описателни имена и правилен resource scope.</li>
+            <li>Логвай start, milestones, errors и end; не логвай passwords или personal data.</li>
+            <li>Потвърждавай effect след UI actions; предпочитай Check App State.</li>
+            <li>Хващай expected errors и bounded retry, не всех бизнес грешки.</li>
+            <li>Направи rerun идемпотентен — без duplicate emails, records или prefixes.</li>
+        </ol>
+    </section>
+
+    <section id="uipath-test-matrix" class="uipath-section">
+        <h2>Минимална test matrix</h2>
+        <div class="uipath-table-wrap">
+            <table class="uipath-table">
+                <thead><tr><th>Scenario</th><th>Очаквана проверка</th></tr></thead>
+                <tbody>
+                    <tr><td>Success</td><td>Резултатът е на правилното място и потокът завършва правилно.</td></tr>
+                    <tr><td>Missing file</td><td>Ясно expected error и безопасно прекратяване.</td></tr>
+                    <tr><td>Empty data</td><td>Не се обработват фалшиви rows и не се дублира output.</td></tr>
+                    <tr><td>Locked file</td><td>Graceful handling; не Kill Process indiscriminately.</td></tr>
+                    <tr><td>Wrong selector</td><td>Timeout/diagnostic и безопасен fallback, ако е одобрен.</td></tr>
+                    <tr><td>Rerun</td><td>Не се създават duplicate email, record или output.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="uipath-security" class="uipath-section">
+        <h2>Security и публично публикуване</h2>
+        <ul class="uipath-list">
+            <li>Не публикувай credentials, tenant links, employee names, screenshots или internal paths.</li>
+            <li>Пази original templates и test copies.</li>
+            <li>При upgrade валидирай packages/version differences.</li>
+            <li>При Kill Process приложи го само като documented last resort.</li>
+        </ul>
+    </section>
+</article>

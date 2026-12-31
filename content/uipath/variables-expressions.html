@@ -1,0 +1,68 @@
+<article class="uipath-reference" id="uipath-variables-expressions">
+    <div class="uipath-page-header">
+        <span class="uipath-kicker">UiPath Automation / Variables &amp; Expressions</span>
+        <h1>Variables &amp; Expressions</h1>
+        <p>Типове данни, arguments, scopes и най-често използваните VB.NET expressions.</p>
+    </div>
+
+    <nav class="uipath-index" aria-label="Variables and expressions index">
+        <a href="#uipath-types">Типове</a>
+        <a href="#uipath-expressions">Expressions</a>
+        <a href="#uipath-expression-pitfalls">Common mistakes</a>
+    </nav>
+
+    <section id="uipath-types" class="uipath-section">
+        <h2>Основни типове и структури</h2>
+        <div class="uipath-table-wrap">
+            <table class="uipath-table">
+                <thead><tr><th>Item</th><th>Purpose</th><th>Quick example</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>String</strong></td><td>Текст</td><td>Name, subject, path</td></tr>
+                    <tr><td><strong>Int32</strong></td><td>Цяло число</td><td>Брой редове</td></tr>
+                    <tr><td><strong>Double / Decimal</strong></td><td>Десетично число</td><td>Decimal е често подходящ за пари</td></tr>
+                    <tr><td><strong>Boolean</strong></td><td>True/False</td><td>FolderExists</td></tr>
+                    <tr><td><strong>DateTime</strong></td><td>Дата и час</td><td>DateTime.Now</td></tr>
+                    <tr><td><strong>DataTable</strong></td><td>Таблица в паметта</td><td>Read Range output</td></tr>
+                    <tr><td><strong>Array</strong></td><td>Множество стойности</td><td>Елементи от един тип</td></tr>
+                    <tr><td><strong>Assign</strong></td><td>Присвоява стойност</td><td>Counter, path, status</td></tr>
+                    <tr><td><strong>Argument</strong></td><td>Данни между workflows</td><td>In / Out / InOut</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="uipath-expressions" class="uipath-section">
+        <h2>Expression reference</h2>
+        <div class="activity-grid">
+            <article class="activity-card"><h3>Text helpers</h3><pre><code>text.Trim
+text.ToLower
+text.ToUpper
+text.Contains("abc")
+text.Replace("old", "new")</code></pre></article>
+            <article class="activity-card"><h3>Substring и Split</h3><pre><code>text.Substring(0, 1)
+text.Split("-"c)</code></pre><p>Substring изисква непразен string и валиден индекс.</p></article>
+            <article class="activity-card"><h3>DateTime</h3><pre><code>DateTime.Now.ToString("yyyy-MM-dd")
+Environment.NewLine</code></pre></article>
+            <article class="activity-card"><h3>DataTable / Row</h3><pre><code>dt.Rows.Count
+CurrentRow("ColumnName").ToString
+CurrentRow.ByIndex(1).ToString</code></pre></article>
+        </div>
+    </section>
+
+    <section id="uipath-expression-pitfalls" class="uipath-section">
+        <h2>Чести капани</h2>
+        <ul class="uipath-list">
+            <li><code>value.ToString</code> не е безопасен при Nothing; първо провери стойността.</li>
+            <li><code>Substring</code> може да хвърли грешка при празен string или твърде голям индекс.</li>
+            <li>Провери тип, culture и формат при DateTime.</li>
+            <li><code>CurrentRow("ColumnName")</code> е чувствителен към header name и скрит whitespace.</li>
+            <li><code>CurrentRow.ByIndex(1)</code> е StudioX row API; индекс 1 означава втора колона.</li>
+        </ul>
+    </section>
+
+    <footer class="source-links">
+        <strong>Official sources</strong>
+        <a href="https://docs.uipath.com/studiox/standalone/2024.10/user-guide/managing-your-project-data" target="_blank" rel="noopener noreferrer">Data Manager</a>
+        <a href="https://docs.uipath.com/studio/standalone/2024.10/user-guide/managing-arguments" target="_blank" rel="noopener noreferrer">Managing Arguments</a>
+    </footer>
+</article>

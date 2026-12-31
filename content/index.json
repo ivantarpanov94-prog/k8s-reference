@@ -9,9 +9,102 @@
                            "id":  "personal",
                            "name":  "Personal",
                            "description":  "Personal notes and learning references"
+                           },
+                           {
+                            "id":  "uipath",
+                            "name":  "UiPath Automation",
+                            "description":  "UiPath Studio, StudioX, automation activities, Excel, browser, Outlook, debugging and Orchestrator"
                        }
                    ],
     "modules":  [
+     {
+                            "id":  "uipath-getting-started",
+                            "title":  "Getting Started",
+                            "description":  "Основни UiPath термини, първи проект и избор на подходяща автоматизация.",
+                            "category":  "uipath",
+                            "path":  "content/uipath/getting-started.html",
+                            "tags":  ["uipath","studio","studiox","getting started","assistant","orchestrator","activity","scope","workflow"]
+     },
+     {
+                            "id":  "uipath-studio-interface",
+                            "title":  "Studio Interface",
+                            "description":  "Designer, Activities, Properties, Data Manager, Output, Expression Editor и Text Builder.",
+                            "category":  "uipath",
+                            "path":  "content/uipath/studio-interface.html",
+                            "tags":  ["uipath","studio","studiox","interface","designer","activities","data manager","expression editor","text builder"]
+     },
+     {
+                            "id":  "uipath-variables-expressions",
+                            "title":  "Variables & Expressions",
+                            "description":  "String, Int32, Boolean, DateTime, DataTable, arguments, scopes и VB.NET expressions.",
+                            "category":  "uipath",
+                            "path":  "content/uipath/variables-expressions.html",
+                            "tags":  ["uipath","variables","arguments","assign","string","datetime","datatable","substring","trim","split","vb.net"]
+     },
+     {
+                            "id":  "uipath-logic-control-flow",
+                            "title":  "Logic & Control Flow",
+                            "description":  "If, Switch, loops, Break, Continue, Try Catch и Retry Scope.",
+                            "category":  "uipath",
+                            "path":  "content/uipath/logic-control-flow.html",
+                            "tags":  ["uipath","if","switch","for each","while","break","continue","try catch","retry scope","exceptions"]
+     },
+     {
+                            "id":  "uipath-excel-csv",
+                            "title":  "Excel & CSV Automation",
+                            "description":  "Modern StudioX Excel activities, Read Range variants и CSV delimiter/encoding.",
+                            "category":  "uipath",
+                            "path":  "content/uipath/excel-csv.html",
+                            "tags":  ["uipath","excel","csv","use excel file","read range","readrangex","read range workbook","write cell","datatable","filter","sort"]
+     },
+     {
+                            "id":  "uipath-ui-browser",
+                            "title":  "UI & Browser Automation",
+                            "description":  "Use Application/Browser, Click, Type Into, selectors, input modes и browser setup.",
+                            "category":  "uipath",
+                            "path":  "content/uipath/ui-browser.html",
+                            "tags":  ["uipath","ui automation","browser","click","type into","selector","anchor","check app state","chromium api","table extraction"]
+     },
+     {
+                            "id":  "uipath-outlook",
+                            "title":  "Outlook Automation",
+                            "description":  "Outlook account scope, email loops, attachments, send/reply, move и read state.",
+                            "category":  "uipath",
+                            "path":  "content/uipath/outlook.html",
+                            "tags":  ["uipath","outlook","email","save email attachments","for each email","send email","reply","move email"]
+     },
+     {
+                            "id":  "uipath-word-files",
+                            "title":  "Word & File Automation",
+                            "description":  "Word templates, placeholders, PDF export, folders, move, rename и zip activities.",
+                            "category":  "uipath",
+                            "path":  "content/uipath/word-files.html",
+                            "tags":  ["uipath","word","replace text","add picture","save document","pdf","files","folder exists","move file","compress","zip"]
+     },
+     {
+                            "id":  "uipath-debugging",
+                            "title":  "Debugging & Troubleshooting",
+                            "description":  "Breakpoints, Locals, Call Stack, Output и типични UI, Excel, CSV и Word симптоми.",
+                            "category":  "uipath",
+                            "path":  "content/uipath/debugging.html",
+                            "tags":  ["uipath","debug","troubleshooting","breakpoint","locals","call stack","output","element not found","csv","excel","word"]
+     },
+     {
+                            "id":  "uipath-best-practices",
+                            "title":  "Best Practices",
+                            "description":  "Надежден automation checklist, test scenarios, security и rerun правила.",
+                            "category":  "uipath",
+                            "path":  "content/uipath/best-practices.html",
+                            "tags":  ["uipath","best practices","checklist","testing","security","idempotency","logging","retry","kill process"]
+     },
+     {
+                            "id":  "uipath-orchestrator",
+                            "title":  "Orchestrator Basics",
+                            "description":  "Folders, processes, jobs, logs, assets, triggers, storage buckets и incident triage.",
+                            "category":  "uipath",
+                            "path":  "content/uipath/orchestrator.html",
+                            "tags":  ["uipath","orchestrator","folder","process","package","job","log","asset","trigger","storage bucket","incident"]
+     },
                     {
                         "id":  "markdown-note-template",
                         "title":  "Markdown Note Template",

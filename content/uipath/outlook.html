@@ -1,0 +1,44 @@
+<article class="uipath-reference" id="uipath-outlook">
+    <div class="uipath-page-header">
+        <span class="uipath-kicker">UiPath Automation / Outlook Automation</span>
+        <h1>Outlook Automation</h1>
+        <p>Desktop Outlook activities за четене, обработка, отговор и изпращане на имейли.</p>
+    </div>
+    <nav class="uipath-index">
+        <a href="#uipath-outlook-activities">Activities</a>
+        <a href="#uipath-outlook-reliability">Reliability</a>
+    </nav>
+
+    <section id="uipath-outlook-activities" class="uipath-section">
+        <h2>Основни activities</h2>
+        <div class="uipath-table-wrap">
+            <table class="uipath-table">
+                <thead><tr><th>Activity</th><th>What it does</th><th>Important settings</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Use Desktop Outlook App</strong></td><td>Избира Outlook account/context.</td><td>Проверете съвместимостта с Classic Outlook и package.</td></tr>
+                    <tr><td><strong>For Each Email</strong></td><td>Обхожда имейли от folder.</td><td>Folder, Unread only, With attachments only и filters.</td></tr>
+                    <tr><td><strong>Save Email Attachments</strong></td><td>Запазва attachments.</td><td>CurrentMail, destination и filename filter като <code>*.pdf</code>.</td></tr>
+                    <tr><td><strong>Reply to Email</strong></td><td>Поставя отговор.</td><td>Save as draft при тест.</td></tr>
+                    <tr><td><strong>Send Email</strong></td><td>Изпраща или подготвя имейл.</td><td>Не изпращай реални имейли без одобрение.</td></tr>
+                    <tr><td><strong>Mark Email as Read/Unread</strong></td><td>Променя read state.</td><td>Използвай след успешна обработка.</td></tr>
+                    <tr><td><strong>Move Email</strong></td><td>Премества имейл в processed folder.</td><td>Премествай едва след успешно запазване и обработка.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="uipath-outlook-reliability" class="uipath-section">
+        <h2>Reliability и idempotency</h2>
+        <ul class="uipath-list">
+            <li>Филтрирай само нужните съобщения.</li>
+            <li>Пази trace на обработените съобщения, без лични данни или credentials в logs.</li>
+            <li><code>Unread only</code> не гарантира сам по себе си, че имейлът не е обработван преди.</li>
+            <li>Избягвай повторно изпращане или преместване преди потвърждение на успешен резултат.</li>
+        </ul>
+    </section>
+
+    <footer class="source-links">
+        <strong>Official source</strong>
+        <a href="https://docs.uipath.com/activities/other/latest/productivity" target="_blank" rel="noopener noreferrer">UiPath Productivity Activities</a>
+    </footer>
+</article>

@@ -1,0 +1,63 @@
+<article class="uipath-reference" id="uipath-debugging">
+    <div class="uipath-page-header">
+        <span class="uipath-kicker">UiPath Automation / Debugging &amp; Troubleshooting</span>
+        <h1>Debugging &amp; Troubleshooting</h1>
+        <p>Debug tools, shortcuts и систематична проверка на най-честите симптоми.</p>
+    </div>
+    <nav class="uipath-index">
+        <a href="#uipath-debug-tools">Debug tools</a>
+        <a href="#uipath-symptoms">Symptoms</a>
+        <a href="#uipath-debug-rebuild">След корекция</a>
+    </nav>
+
+    <section id="uipath-debug-tools" class="uipath-section">
+        <h2>Основни инструменти и shortcuts</h2>
+        <div class="uipath-table-wrap">
+            <table class="uipath-table">
+                <thead><tr><th>Tool / shortcut</th><th>Purpose</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>F5</strong></td><td>Debug Project</td></tr>
+                    <tr><td><strong>Ctrl+F5</strong></td><td>Run Project</td></tr>
+                    <tr><td><strong>F9</strong></td><td>Toggle Breakpoint</td></tr>
+                    <tr><td><strong>F10</strong></td><td>Step Over</td></tr>
+                    <tr><td><strong>F11</strong></td><td>Step Into</td></tr>
+                    <tr><td><strong>Shift+F11</strong></td><td>Step Out</td></tr>
+                    <tr><td><strong>Locals</strong></td><td>Показва стойности във текущото изпълнение.</td></tr>
+                    <tr><td><strong>Call Stack</strong></td><td>Показва контекста на invocation chain.</td></tr>
+                    <tr><td><strong>Output</strong></td><td>Показва logs, warnings и errors.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="uipath-symptoms" class="uipath-section">
+        <h2>Първите проверки по симптом</h2>
+        <div class="uipath-table-wrap">
+            <table class="uipath-table">
+                <thead><tr><th>Symptom</th><th>First checks</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Element not found</strong></td><td>Correct tab, target/selector, anchor, visibility, extension, readiness и timeout.</td></tr>
+                    <tr><td><strong>Click does nothing</strong></td><td>Input mode, target, verify effect и popup overlay.</td></tr>
+                    <tr><td><strong>Excel file in use</strong></td><td>Graceful close; не Kill Process на всяка грешка.</td></tr>
+                    <tr><td><strong>Excel values not saved</strong></td><td>Save changes, workbook, output path и target.</td></tr>
+                    <tr><td><strong>New rows skipped</strong></td><td>Fixed range срещу Excel Table.</td></tr>
+                    <tr><td><strong>CSV in one column</strong></td><td>Delimiter.</td></tr>
+                    <tr><td><strong>CSV characters corrupted</strong></td><td>Encoding.</td></tr>
+                    <tr><td><strong>Date conversion fails</strong></td><td>Source format, culture и CSV date.</td></tr>
+                    <tr><td><strong>Word placeholder unchanged</strong></td><td>Exact text, hidden whitespace и template path.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="uipath-debug-rebuild" class="uipath-section">
+        <h2>След корекция</h2>
+        <p>Revalidate target, проверете типовете и scope-а, execute от новия state и потвърдете реалния output. При сериозна корекция на expression може да се наложи recreation на проблемната activity, followed by Studio restart ако IDE кешът остава проблем.</p>
+    </section>
+
+    <footer class="source-links">
+        <strong>Official sources</strong>
+        <a href="https://docs.uipath.com/studio/standalone/2024.10/user-guide/about-debugging" target="_blank" rel="noopener noreferrer">Studio Debugging</a>
+        <a href="https://docs.uipath.com/studio/standalone/2024.10/user-guide/debugging-actions" target="_blank" rel="noopener noreferrer">Debugging Actions</a>
+    </footer>
+</article>

@@ -12,7 +12,7 @@
             document.documentElement.dataset.theme = theme;
         })();
     </script>
-    <link rel="stylesheet" href="assets/css/app.css?v=20261231-review">
+    <link rel="stylesheet" href="assets/css/app.css?v=20261231-uipath">
 </head>
 <body>
     <div class="app-shell">
@@ -103,6 +103,11 @@
 
                 <label class="field editor-field">
                     <span>Markdown</span>
+                    <div class="editor-toolbar">
+                        <button class="editor-tool-btn" id="add-image" type="button" title="Upload an image">＋ Image</button>
+                        <span class="editor-paste-hint">Paste from clipboard with Ctrl+V</span>
+                        <input id="note-image-file" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+                    </div>
                     <textarea id="note-markdown" required rows="14" placeholder="# Heading&#10;&#10;Write your knowledge note here..."></textarea>
                 </label>
 
@@ -119,6 +124,6 @@
         </form>
     </dialog>
 
-    <script src="assets/js/app.js?v=20261231-review"></script>
+    <script src="assets/js/app.js?v=20261231-uipath"></script>
 </body>
 </html>

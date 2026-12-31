@@ -1,0 +1,76 @@
+<article class="uipath-reference" id="uipath-excel-csv">
+    <div class="uipath-page-header">
+        <span class="uipath-kicker">UiPath Automation / Excel &amp; CSV Automation</span>
+        <h1>Excel &amp; CSV Automation</h1>
+        <p>Modern StudioX Excel activities, Workbook/Classic различия и надеждно четене на CSV.</p>
+    </div>
+    <nav class="uipath-index">
+        <a href="#uipath-modern-excel">Modern Excel</a>
+        <a href="#uipath-excel-variants">Read Range variants</a>
+        <a href="#uipath-csv">CSV</a>
+    </nav>
+
+    <section id="uipath-modern-excel" class="uipath-section">
+        <h2>Modern StudioX Excel activities</h2>
+        <div class="uipath-table-wrap">
+            <table class="uipath-table">
+                <thead><tr><th>Activity</th><th>What it does</th><th>Важно settings / warning</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Use Excel File</strong></td><td>Работи като resource за workbook.</td><td>Excel file, Reference as, Save changes, Create if not exists. Грешен път може да създаде празен workbook.</td></tr>
+                    <tr><td><strong>Read Cell Value</strong></td><td>Прочита една клетка.</td><td>Cell и Save to. Форматираният/raw output може да се различава.</td></tr>
+                    <tr><td><strong>Write Cell</strong></td><td>Записва текст, стойност или формула.</td><td>What to write / Where to write. Може да презапише.</td></tr>
+                    <tr><td><strong>Read Range / ReadRangeX</strong></td><td>Чете диапазон в DataTable.</td><td>Range, Has headers, Visible rows only, Save to и Read formatting.</td></tr>
+                    <tr><td><strong>Write DataTable to Excel</strong></td><td>Записва DataTable.</td><td>Провери sheet/range и overwrite behavior.</td></tr>
+                    <tr><td><strong>For Each Excel Row</strong></td><td>Обхожда Excel rows.</td><td>Източник, CurrentRow и headers.</td></tr>
+                    <tr><td><strong>Filter Data Table</strong></td><td>Филтрира DataTable в паметта.</td><td>Не е същото като Excel Filter.</td></tr>
+                    <tr><td><strong>Filter</strong></td><td>Филтрира редове в Excel.</td><td>Скрива редове; не ги изтрива.</td></tr>
+                    <tr><td><strong>Sort Range</strong></td><td>Сортира диапазон.</td><td>Column и sorting order.</td></tr>
+                    <tr><td><strong>Insert Sheet</strong></td><td>Добавя sheet.</td><td>Съществуващо име може да доведе до грешка.</td></tr>
+                    <tr><td><strong>Save Excel File As / As PDF</strong></td><td>Създава copy/PDF.</td><td>Изпълни след промените и провери overwrite.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="uipath-excel-variants" class="uipath-section">
+        <h2>Read Range: Modern срещу Workbook/Classic</h2>
+        <div class="activity-grid">
+            <article class="activity-card">
+                <h3>Read Range — Modern / ReadRangeX</h3>
+                <p>Поддържа <code>Has headers</code>, <code>Visible rows only</code> и <code>Read formatting</code> според наличността на пакета.</p>
+                <p><strong>Performance tip:</strong> когато е приложимо, използвай Raw Value и изключи Visible rows only.</p>
+            </article>
+            <article class="activity-card">
+                <h3>Read Range Workbook — Classic</h3>
+                <p><code>UiPath.Excel.Activities.ReadRange</code> използва <code>SheetName</code>, <code>Range</code>, <code>AddHeaders</code> и <code>PreserveFormat</code>.</p>
+                <p><strong>Common mistake:</strong> да се приписват Modern properties като <code>Visible rows only</code> на този variant.</p>
+            </article>
+        </div>
+        <p>За растящи данни предпочитай именувана Excel Table пред фиксиран range като <code>A1:F20</code>. Внимавай за totals/footer редове.</p>
+    </section>
+
+    <section id="uipath-csv" class="uipath-section">
+        <h2>CSV automation</h2>
+        <div class="uipath-table-wrap">
+            <table class="uipath-table">
+                <thead><tr><th>Activity/setting</th><th>Purpose</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Read CSV</strong></td><td>Зарежда CSV в DataTable.</td></tr>
+                    <tr><td><strong>Delimiter</strong></td><td>Избери точния separator: <code>;</code> или <code>,</code>.</td></tr>
+                    <tr><td><strong>Has headers</strong></td><td>Първият ред е заглавия.</td></tr>
+                    <tr><td><strong>Encoding</strong></td><td>Напр. UTF-8 за правилно четене на символи.</td></tr>
+                    <tr><td><strong>For Each Row in Data Table</strong></td><td>Обхожда редовете.</td></tr>
+                    <tr><td><strong>Write CSV</strong></td><td>Записва DataTable; провери Write/Append и headers.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="uipath-callout"><strong>Съвет:</strong> не отваряй и запазвай CSV през Excel, ако може да се промени separator, encoding или дата.</div>
+    </section>
+
+    <footer class="source-links">
+        <strong>Official sources</strong>
+        <a href="https://docs.uipath.com/studiox/standalone/2024.10/user-guide/excel-automation" target="_blank" rel="noopener noreferrer">StudioX Excel Automation</a>
+        <a href="https://docs.uipath.com/activities/other/latest/productivity/read-range-x" target="_blank" rel="noopener noreferrer">Modern Read Range</a>
+        <a href="https://docs.uipath.com/activities/other/latest/productivity/read-range" target="_blank" rel="noopener noreferrer">Read Range Workbook</a>
+    </footer>
+</article>
