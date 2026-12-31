@@ -13,6 +13,14 @@
   ],
   "modules": [
     {
+      "id": "markdown-note-template",
+      "title": "Markdown Note Template",
+      "description": "A repository-ready Markdown format for creating structured personal knowledge notes.",
+      "category": "personal",
+      "path": "content/notes/markdown-note-template.md",
+      "tags": ["markdown", "template", "personal", "notes"]
+    },
+    {
       "id": "kubernetes",
       "title": "Kubernetes",
       "description": "Cluster architecture, control plane components, workloads, networking, and practical reference notes.",

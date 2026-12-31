@@ -116,6 +116,15 @@ function renderMarkdown(markdown) {
     return output.join("");
 }
 
+function stripMarkdownFrontmatter(markdown) {
+    const normalized = String(markdown).replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
+    if (!normalized.startsWith("---\n")) return normalized;
+    const closingFence = normalized.indexOf("\n---\n", 4);
+    return closingFence === -1
+        ? normalized
+        : normalized.slice(closingFence + 5);
+}
+
 function readStoredList(key) {
     try {
         return JSON.parse(localStorage.getItem(key)) || [];
@@ -126,6 +135,37 @@ function readStoredList(key) {
 
 function writeStoredList(key, values) {
     localStorage.setItem(key, JSON.stringify(values));
+}
+
+function slugify(value) {
+    return String(value)
+        .normalize("NFKD")
+        .replace(/[^\w\s-]/g, "")
+        .trim()
+        .toLowerCase()
+        .replace(/[-\s]+/g, "-") || "knowledge-note";
+}
+
+function downloadMarkdown(note) {
+    const category = getCategory(note.category)?.name || "Personal";
+    const frontmatter = [
+        "---",
+        `title: "${String(note.title).replace(/"/g, '\\"')}"`,
+        `category: "${slugify(category)}"`,
+        `created: "${note.createdAt}"`,
+        `updated: "${note.updatedAt}"`,
+        "---",
+        ""
+    ].join("\n");
+    const blob = new Blob([frontmatter + note.markdown], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${slugify(note.title)}.md`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
 }
 
 function escapeHtml(value) {
@@ -324,6 +364,13 @@ function renderSettings() {
                     </div>
                     <button class="primary-btn" type="button" id="reset-library">Reset</button>
                 </div>
+                <div class="setting-row">
+                    <div>
+                        <strong>Markdown files</strong>
+                        <span>Export personal notes as repository-ready Markdown</span>
+                    </div>
+                    <button class="primary-btn" type="button" id="export-library">Export all</button>
+                </div>
             </div>
         </section>
     `;
@@ -363,12 +410,21 @@ async function loadModule(moduleId) {
     }
 
     try {
-        const response = await fetch(module.path);
-        if (!response.ok) {
-            throw new Error(`Could not load ${module.path}`);
+        let moduleContent = "";
+        if (module.path) {
+            const response = await fetch(module.path);
+            if (!response.ok) {
+                throw new Error(`Could not load ${module.path}`);
+            }
+            moduleContent = await response.text();
         }
 
-        const htmlContent = await response.text();
+        const isMarkdown = module.path?.toLowerCase().endsWith(".md");
+        const renderedContent = isMarkdown
+            ? `<div class="eyebrow">${escapeHtml(getCategory(module.category)?.name || "Knowledge")}</div>
+               <h1>${escapeHtml(module.title)}</h1>
+               <div class="markdown-preview markdown-document">${renderMarkdown(stripMarkdownFrontmatter(moduleContent))}</div>`
+            : moduleContent;
         const favorites = readStoredList("knowledge-favorites");
         const isFavorite = favorites.includes(module.id);
 
@@ -382,7 +438,7 @@ async function loadModule(moduleId) {
                         ★ ${isFavorite ? "Saved" : "Favorite"}
                     </button>
                 </div>
-                ${htmlContent}
+                ${renderedContent}
             </section>
         `;
         enhanceCodeBlocks();
@@ -588,6 +644,18 @@ contentViewport.addEventListener("click", (event) => {
 
     if (event.target.closest("#theme-select")) return;
 
+    if (event.target.closest("#export-library")) {
+        const notes = readCustomNotes();
+        if (!notes.length) {
+            renderSettings();
+            return;
+        }
+        notes.forEach((note, index) => {
+            window.setTimeout(() => downloadMarkdown(note), index * 180);
+        });
+        return;
+    }
+
     if (event.target.closest("#reset-library")) {
         localStorage.removeItem("knowledge-favorites");
         localStorage.removeItem("knowledge-recent");
@@ -672,10 +740,23 @@ document.getElementById("note-form").addEventListener("submit", (event) => {
         ? notes.map((item) => item.id === editingId ? note : item)
         : [note, ...notes];
     writeStoredList("knowledge-notes", nextNotes);
+    downloadMarkdown(note);
 
     const dialog = document.getElementById("note-dialog");
     if (dialog.open) dialog.close();
-    window.location.reload();
+    const moduleEntry = {
+        id: note.id,
+        title: note.title,
+        description: note.description || "Personal knowledge note",
+        category: note.category,
+        tags: note.tags || ["personal", "note"],
+        custom: true
+    };
+    library.modules = [
+        moduleEntry,
+        ...library.modules.filter((item) => item.id !== note.id)
+    ];
+    renderKnowledge();
 });
 
 contentViewport.addEventListener("click", (event) => {
