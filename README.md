@@ -22,3 +22,17 @@ python -m http.server 8000
 ```
 
 Then open `http://localhost:8000`.
+
+## Build the knowledge registry
+
+Add `.md` or `.html` files under `content/`, then regenerate `content/index.json`:
+
+```powershell
+.\scripts\build-index.ps1
+```
+
+Verify that the registry is current in automation:
+
+```powershell
+.\scripts\build-index.ps1 -Check
+```

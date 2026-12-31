@@ -1,40 +1,61 @@
 {
-  "categories": [
-    {
-      "id": "devops",
-      "name": "DevOps",
-      "description": "Infrastructure, version control, and operational workflows"
-    },
-    {
-      "id": "personal",
-      "name": "Personal",
-      "description": "Personal notes and learning references"
-    }
-  ],
-  "modules": [
-    {
-      "id": "markdown-note-template",
-      "title": "Markdown Note Template",
-      "description": "A repository-ready Markdown format for creating structured personal knowledge notes.",
-      "category": "personal",
-      "path": "content/notes/markdown-note-template.md",
-      "tags": ["markdown", "template", "personal", "notes"]
-    },
-    {
-      "id": "kubernetes",
-      "title": "Kubernetes",
-      "description": "Cluster architecture, control plane components, workloads, networking, and practical reference notes.",
-      "category": "devops",
-      "path": "content/devops/kubernetes.html",
-      "tags": ["kubernetes", "k8s", "pods", "cluster", "container", "networking", "scheduler"]
-    },
-    {
-      "id": "git",
-      "title": "Git",
-      "description": "Repository setup, branching, rebasing, conflicts, history inspection, and rollback workflows.",
-      "category": "devops",
-      "path": "content/devops/git.html",
-      "tags": ["git", "github", "branch", "merge", "rebase", "commit", "version control"]
-    }
-  ]
+    "categories":  [
+                       {
+                           "id":  "devops",
+                           "name":  "DevOps",
+                           "description":  "Infrastructure, version control, and operational workflows"
+                       },
+                       {
+                           "id":  "personal",
+                           "name":  "Personal",
+                           "description":  "Personal notes and learning references"
+                       }
+                   ],
+    "modules":  [
+                    {
+                        "id":  "markdown-note-template",
+                        "title":  "Markdown Note Template",
+                        "description":  "A repository-ready Markdown format for creating structured personal knowledge notes.",
+                        "category":  "personal",
+                        "path":  "content/notes/markdown-note-template.md",
+                        "tags":  [
+                                     "markdown",
+                                     "template",
+                                     "personal",
+                                     "notes"
+                                 ]
+                    },
+                    {
+                        "id":  "kubernetes",
+                        "title":  "Kubernetes",
+                        "description":  "Cluster architecture, control plane components, workloads, networking, and practical reference notes.",
+                        "category":  "devops",
+                        "path":  "content/devops/kubernetes.html",
+                        "tags":  [
+                                     "kubernetes",
+                                     "k8s",
+                                     "pods",
+                                     "cluster",
+                                     "container",
+                                     "networking",
+                                     "scheduler"
+                                 ]
+                    },
+                    {
+                        "id":  "git",
+                        "title":  "Git",
+                        "description":  "Repository setup, branching, rebasing, conflicts, history inspection, and rollback workflows.",
+                        "category":  "devops",
+                        "path":  "content/devops/git.html",
+                        "tags":  [
+                                     "git",
+                                     "github",
+                                     "branch",
+                                     "merge",
+                                     "rebase",
+                                     "commit",
+                                     "version control"
+                                 ]
+                    }
+                ]
 }
