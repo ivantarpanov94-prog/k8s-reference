@@ -227,7 +227,9 @@ $registry.modules = @($updatedModules)
 $json = $registry | ConvertTo-Json -Depth 10
 if ($Check) {
     $current = Get-Content -LiteralPath $indexPath -Raw
-    if ($current.TrimEnd() -ne $json.TrimEnd()) {
+    $currentCanonical = (($current | ConvertFrom-Json) | ConvertTo-Json -Depth 10).TrimEnd()
+    $predictedCanonical = (($json | ConvertFrom-Json) | ConvertTo-Json -Depth 10).TrimEnd()
+    if ($currentCanonical -ne $predictedCanonical) {
         Write-Error "content/index.json is out of date. Run scripts/build-index.ps1."
         exit 1
     }
