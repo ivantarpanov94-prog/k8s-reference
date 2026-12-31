@@ -5,6 +5,117 @@ const appShell = document.querySelector(".app-shell");
 
 let library = { categories: [], modules: [] };
 
+function readCustomNotes() {
+    return readStoredList("knowledge-notes");
+}
+
+function getCustomNote(moduleId) {
+    return readCustomNotes().find((note) => note.id === moduleId);
+}
+
+function renderInlineMarkdown(value) {
+    let html = escapeHtml(value);
+    html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+    html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    html = html.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
+        '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    return html;
+}
+
+function renderMarkdown(markdown) {
+    const lines = String(markdown || "").replace(/\r\n/g, "\n").split("\n");
+    const output = [];
+    let listType = null;
+    let inCode = false;
+    let codeLines = [];
+    let codeLanguage = "";
+
+    const closeList = () => {
+        if (listType) {
+            output.push(`</${listType}>`);
+            listType = null;
+        }
+    };
+
+    lines.forEach((line) => {
+        const fence = line.match(/^```([\w-]*)\s*$/);
+        if (fence) {
+            closeList();
+            if (inCode) {
+                output.push(`<pre><code${codeLanguage ? ` class="language-${escapeHtml(codeLanguage)}"` : ""}>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
+                codeLines = [];
+                codeLanguage = "";
+                inCode = false;
+            } else {
+                inCode = true;
+                codeLanguage = fence[1];
+            }
+            return;
+        }
+
+        if (inCode) {
+            codeLines.push(line);
+            return;
+        }
+
+        if (!line.trim()) {
+            closeList();
+            return;
+        }
+
+        const heading = line.match(/^(#{1,3})\s+(.+)$/);
+        if (heading) {
+            closeList();
+            const level = heading[1].length;
+            output.push(`<h${level}>${renderInlineMarkdown(heading[2])}</h${level}>`);
+            return;
+        }
+
+        if (/^---+$/.test(line.trim())) {
+            closeList();
+            output.push("<hr>");
+            return;
+        }
+
+        const unordered = line.match(/^[-*]\s+(.+)$/);
+        if (unordered) {
+            if (listType !== "ul") {
+                closeList();
+                listType = "ul";
+                output.push("<ul>");
+            }
+            output.push(`<li>${renderInlineMarkdown(unordered[1])}</li>`);
+            return;
+        }
+
+        const ordered = line.match(/^(\d+)\.\s+(.+)$/);
+        if (ordered) {
+            if (listType !== "ol") {
+                closeList();
+                listType = "ol";
+                output.push("<ol>");
+            }
+            output.push(`<li>${renderInlineMarkdown(ordered[2])}</li>`);
+            return;
+        }
+
+        closeList();
+        const quote = line.match(/^>\s?(.*)$/);
+        if (quote) {
+            output.push(`<blockquote>${renderInlineMarkdown(quote[1])}</blockquote>`);
+            return;
+        }
+        output.push(`<p>${renderInlineMarkdown(line)}</p>`);
+    });
+
+    closeList();
+    if (inCode) {
+        output.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
+    }
+    return output.join("");
+}
+
 function readStoredList(key) {
     try {
         return JSON.parse(localStorage.getItem(key)) || [];
@@ -37,6 +148,7 @@ function moduleCard(module) {
     const favorites = readStoredList("knowledge-favorites");
     const isFavorite = favorites.includes(module.id);
     const category = getCategory(module.category);
+    const tags = module.tags || ["note"];
 
     return `
         <article class="knowledge-card" data-module-card="${escapeHtml(module.id)}" tabindex="0">
@@ -49,7 +161,7 @@ function moduleCard(module) {
             <div class="card-meta">
                 <span>Reference note</span>
                 <span>•</span>
-                <span>${module.tags.length} topics</span>
+                <span>${tags.length} topics</span>
             </div>
         </article>
     `;
@@ -225,6 +337,31 @@ async function loadModule(moduleId) {
     recent.unshift(moduleId);
     writeStoredList("knowledge-recent", recent.slice(0, 10));
 
+    const customNote = getCustomNote(moduleId);
+    if (customNote) {
+        const favorites = readStoredList("knowledge-favorites");
+        const isFavorite = favorites.includes(customNote.id);
+        contentViewport.innerHTML = `
+            <section class="module-view">
+                <div class="module-toolbar">
+                    <button class="back-btn" type="button" data-view-action="knowledge">← All Knowledge</button>
+                    <div class="module-actions">
+                        <button class="favorite-btn${isFavorite ? " active" : ""}" type="button"
+                            data-favorite="${escapeHtml(customNote.id)}"
+                            aria-label="${isFavorite ? "Remove from favorites" : "Add to favorites"}">
+                            ★ ${isFavorite ? "Saved" : "Favorite"}
+                        </button>
+                        <button class="secondary-btn" type="button" data-edit-note="${escapeHtml(customNote.id)}">Edit</button>
+                    </div>
+                </div>
+                <div class="eyebrow">${escapeHtml(getCategory(customNote.category)?.name || "Personal")}</div>
+                <h1>${escapeHtml(customNote.title)}</h1>
+                <div class="markdown-preview markdown-document">${renderMarkdown(customNote.markdown)}</div>
+            </section>
+        `;
+        return;
+    }
+
     try {
         const response = await fetch(module.path);
         if (!response.ok) {
@@ -281,11 +418,13 @@ function renderSearchResults(query) {
     }
 
     const matches = library.modules.filter((module) => {
+        const customNote = getCustomNote(module.id);
         const searchable = [
             module.title,
             module.description,
             getCategory(module.category)?.name,
-            ...module.tags
+            ...(module.tags || []),
+            customNote?.markdown
         ].filter(Boolean).join(" ").toLowerCase();
         return searchable.includes(normalized);
     });
@@ -452,6 +591,7 @@ contentViewport.addEventListener("click", (event) => {
     if (event.target.closest("#reset-library")) {
         localStorage.removeItem("knowledge-favorites");
         localStorage.removeItem("knowledge-recent");
+        localStorage.removeItem("knowledge-notes");
         renderSettings();
     }
 });
@@ -469,11 +609,96 @@ contentViewport.addEventListener("keydown", (event) => {
     }
 });
 
+function openNoteEditor(noteId = null) {
+    const dialog = document.getElementById("note-dialog");
+    const form = document.getElementById("note-form");
+    const titleInput = document.getElementById("note-title");
+    const categorySelect = document.getElementById("note-category");
+    const markdownInput = document.getElementById("note-markdown");
+    const preview = document.getElementById("markdown-preview");
+
+    categorySelect.innerHTML = library.categories.map((category) =>
+        `<option value="${escapeHtml(category.id)}">${escapeHtml(category.name)}</option>`
+    ).join("");
+
+    const note = noteId ? getCustomNote(noteId) : null;
+    titleInput.value = note?.title || "";
+    categorySelect.value = note?.category || "personal";
+    markdownInput.value = note?.markdown || "";
+    form.dataset.editingId = note?.id || "";
+    preview.innerHTML = renderMarkdown(markdownInput.value);
+    dialog.showModal();
+    titleInput.focus();
+}
+
+function closeNoteEditor() {
+    const dialog = document.getElementById("note-dialog");
+    if (dialog.open) dialog.close();
+}
+
+document.getElementById("quick-add").addEventListener("click", () => openNoteEditor());
+document.getElementById("dialog-close").addEventListener("click", closeNoteEditor);
+document.getElementById("dialog-cancel").addEventListener("click", closeNoteEditor);
+
+document.getElementById("note-markdown").addEventListener("input", (event) => {
+    document.getElementById("markdown-preview").innerHTML = renderMarkdown(event.target.value);
+});
+
+document.getElementById("note-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const title = document.getElementById("note-title").value.trim();
+    const category = document.getElementById("note-category").value;
+    const markdown = document.getElementById("note-markdown").value.trim();
+    if (!title || !markdown) return;
+
+    const notes = readCustomNotes();
+    const editingId = form.dataset.editingId;
+    const id = editingId || `note-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+    const existing = notes.find((note) => note.id === id);
+    const note = {
+        id,
+        title,
+        category,
+        markdown,
+        description: markdown.replace(/[#*`>\[\]()]/g, " ").replace(/\s+/g, " ").trim().slice(0, 160),
+        tags: ["personal", "note", ...title.toLowerCase().split(/\s+/).filter((word) => word.length > 2).slice(0, 5)],
+        createdAt: existing?.createdAt || new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+    };
+
+    const nextNotes = editingId
+        ? notes.map((item) => item.id === editingId ? note : item)
+        : [note, ...notes];
+    writeStoredList("knowledge-notes", nextNotes);
+
+    const dialog = document.getElementById("note-dialog");
+    if (dialog.open) dialog.close();
+    window.location.reload();
+});
+
+contentViewport.addEventListener("click", (event) => {
+    const editButton = event.target.closest("[data-edit-note]");
+    if (editButton) {
+        openNoteEditor(editButton.dataset.editNote);
+    }
+});
+
 async function initialize() {
     try {
         const response = await fetch("content/index.json");
         if (!response.ok) throw new Error("Could not load content/index.json");
         library = await response.json();
+        const customModules = readCustomNotes().map((note) => ({
+            id: note.id,
+            title: note.title,
+            description: note.description || "Personal knowledge note",
+            category: note.category,
+            tags: note.tags || ["personal", "note"],
+            custom: true
+        }));
+        library.modules = [...customModules, ...library.modules];
     } catch (error) {
         contentViewport.innerHTML = `
             <div class="empty-state">

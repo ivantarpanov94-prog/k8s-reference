@@ -67,6 +67,10 @@
                     <input id="global-search" type="search" autocomplete="off" placeholder="Search your knowledge…" aria-label="Search your knowledge">
                     <kbd>/</kbd>
                 </div>
+                <button class="quick-add-btn" id="quick-add" type="button">
+                    <span aria-hidden="true">＋</span>
+                    <span>Quick Add</span>
+                </button>
                 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
                     <span id="theme-icon" aria-hidden="true">☾</span>
                 </button>
@@ -75,6 +79,45 @@
             <div class="content-area" id="content-viewport" aria-live="polite"></div>
         </main>
     </div>
+
+    <dialog class="note-dialog" id="note-dialog">
+        <form id="note-form" method="dialog">
+            <div class="dialog-header">
+                <div>
+                    <div class="eyebrow">New knowledge</div>
+                    <h2>Create a note</h2>
+                </div>
+                <button class="dialog-close" id="dialog-close" type="button" aria-label="Close">×</button>
+            </div>
+
+            <div class="editor-grid">
+                <label class="field">
+                    <span>Title</span>
+                    <input id="note-title" type="text" required maxlength="120" placeholder="e.g. Kubernetes troubleshooting checklist">
+                </label>
+
+                <label class="field">
+                    <span>Category</span>
+                    <select id="note-category"></select>
+                </label>
+
+                <label class="field editor-field">
+                    <span>Markdown</span>
+                    <textarea id="note-markdown" required rows="14" placeholder="# Heading&#10;&#10;Write your knowledge note here..."></textarea>
+                </label>
+
+                <div class="editor-preview-wrap">
+                    <span class="preview-label">Preview</span>
+                    <article class="markdown-preview" id="markdown-preview"></article>
+                </div>
+            </div>
+
+            <div class="dialog-actions">
+                <button class="secondary-btn" id="dialog-cancel" type="button">Cancel</button>
+                <button class="primary-btn" type="submit">Save note</button>
+            </div>
+        </form>
+    </dialog>
 
     <script src="assets/js/app.js"></script>
 </body>

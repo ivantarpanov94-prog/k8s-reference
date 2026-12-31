@@ -4,6 +4,11 @@
       "id": "devops",
       "name": "DevOps",
       "description": "Infrastructure, version control, and operational workflows"
+    },
+    {
+      "id": "personal",
+      "name": "Personal",
+      "description": "Personal notes and learning references"
     }
   ],
   "modules": [

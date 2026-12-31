@@ -9,6 +9,7 @@ A modular static reference library for technical knowledge and learning notes.
 - `assets/js/` - application logic
 - `content/index.json` - knowledge library registry
 - `content/devops/` - DevOps knowledge modules
+- Personal Markdown notes created with Quick Add are stored locally in browser storage
 
 ## Run locally
 
