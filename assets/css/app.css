@@ -626,6 +626,52 @@ button {
     text-align: center;
 }
 
+.search-results {
+    display: grid;
+    gap: 12px;
+}
+
+.search-result-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.search-result-card:hover,
+.search-result-card:focus {
+    border-color: var(--primary);
+    box-shadow: 0 10px 28px rgba(37, 99, 235, 0.10);
+    transform: translateY(-1px);
+    outline: 0;
+}
+
+.search-result-card h3 {
+    margin: 8px 0 5px;
+}
+
+.search-result-meta {
+    display: flex;
+    align-items: center;
+}
+
+.search-snippet {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.search-snippet mark,
+.search-result-card h3 mark {
+    border-radius: 3px;
+    background: #fde68a;
+    color: #713f12;
+    padding: 0 2px;
+}
+
 .module-view {
     max-width: 980px;
 }

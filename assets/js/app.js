@@ -4,6 +4,8 @@ const sidebar = document.getElementById("sidebar");
 const appShell = document.querySelector(".app-shell");
 
 let library = { categories: [], modules: [] };
+let fullTextIndex = new Map();
+let searchTimer = null;
 
 function readCustomNotes() {
     return readStoredList("knowledge-notes");
@@ -172,6 +174,104 @@ function escapeHtml(value) {
     const element = document.createElement("div");
     element.textContent = value;
     return element.innerHTML;
+}
+
+function textToPlainText(value, contentType = "text") {
+    if (contentType === "html") {
+        const documentFragment = document.createElement("div");
+        documentFragment.innerHTML = value;
+        documentFragment.querySelectorAll("script, style").forEach((element) => element.remove());
+        return (documentFragment.textContent || "")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
+    return stripMarkdownFrontmatter(value)
+        .replace(/```[\w-]*|```/g, " ")
+        .replace(/[#>*_`()\[\]]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function normalizeSearchText(value) {
+    return String(value || "").toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, " ");
+}
+
+function findSearchSnippet(content, query) {
+    const normalizedContent = content.replace(/\s+/g, " ").trim();
+    if (!normalizedContent) return "";
+
+    const terms = normalizeSearchText(query).split(/\s+/).filter(Boolean);
+    const lowerContent = normalizedContent.toLowerCase();
+    let matchIndex = -1;
+    for (const term of terms) {
+        matchIndex = lowerContent.indexOf(term);
+        if (matchIndex >= 0) break;
+    }
+    if (matchIndex < 0) return normalizedContent.slice(0, 180);
+
+    const start = Math.max(0, matchIndex - 70);
+    const end = Math.min(normalizedContent.length, matchIndex + 180);
+    let snippet = normalizedContent.slice(start, end);
+    if (start > 0) snippet = `…${snippet}`;
+    if (end < normalizedContent.length) snippet = `${snippet}…`;
+    return highlightSearchTerms(snippet, terms);
+}
+
+function highlightSearchTerms(value, terms) {
+    let output = escapeHtml(value);
+    terms
+        .filter((term, index, all) => term && all.indexOf(term) === index)
+        .sort((left, right) => right.length - left.length)
+        .forEach((term) => {
+            const escapedTerm = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            output = output.replace(new RegExp(`(${escapedTerm})`, "gi"), "<mark>$1</mark>");
+        });
+    return output;
+}
+
+async function buildFullTextIndex() {
+    fullTextIndex = new Map();
+
+    const customNotes = readCustomNotes();
+    customNotes.forEach((note) => {
+        const category = getCategory(note.category)?.name || "Personal";
+        fullTextIndex.set(note.id, {
+            title: note.title,
+            description: note.description || "",
+            category,
+            tags: note.tags || [],
+            content: textToPlainText(note.markdown, "markdown")
+        });
+    });
+
+    await Promise.all(library.modules
+        .filter((module) => module.path)
+        .map(async (module) => {
+            try {
+                const response = await fetch(module.path);
+                if (!response.ok) return;
+                const rawContent = await response.text();
+                const isMarkdown = module.path.toLowerCase().endsWith(".md");
+                fullTextIndex.set(module.id, {
+                    title: module.title,
+                    description: module.description || "",
+                    category: getCategory(module.category)?.name || "Knowledge",
+                    tags: module.tags || [],
+                    content: textToPlainText(
+                        rawContent,
+                        isMarkdown ? "markdown" : "html"
+                    )
+                });
+            } catch {
+                fullTextIndex.set(module.id, {
+                    title: module.title,
+                    description: module.description || "",
+                    category: getCategory(module.category)?.name || "Knowledge",
+                    tags: module.tags || [],
+                    content: ""
+                });
+            }
+        }));
 }
 
 function setActiveNavigation(view) {
@@ -467,34 +567,65 @@ function renderView(view) {
 }
 
 function renderSearchResults(query) {
-    const normalized = query.trim().toLowerCase();
-    if (!normalized) {
+    const rawQuery = query.trim();
+    if (!rawQuery) {
         renderView("knowledge");
         return;
     }
 
-    const matches = library.modules.filter((module) => {
-        const customNote = getCustomNote(module.id);
+    const terms = normalizeSearchText(rawQuery).split(/\s+/).filter(Boolean);
+    const matches = library.modules.map((module) => {
+        const indexed = fullTextIndex.get(module.id);
         const searchable = [
-            module.title,
-            module.description,
-            getCategory(module.category)?.name,
-            ...(module.tags || []),
-            customNote?.markdown
+            indexed?.title || module.title,
+            indexed?.description || module.description,
+            indexed?.category || getCategory(module.category)?.name,
+            ...(indexed?.tags || module.tags || []),
+            indexed?.content || ""
         ].filter(Boolean).join(" ").toLowerCase();
-        return searchable.includes(normalized);
-    });
+        const normalizedSearchable = normalizeSearchText(searchable);
+
+        const matchedTerms = terms.filter((term) => normalizedSearchable.includes(term));
+        if (!matchedTerms.length) return null;
+
+        let score = matchedTerms.length * 10;
+        const title = (indexed?.title || module.title).toLowerCase();
+        const description = (indexed?.description || module.description || "").toLowerCase();
+        if (title.includes(normalizeSearchText(rawQuery))) score += 30;
+        terms.forEach((term) => {
+            if (title.includes(term)) score += 12;
+            if (description.includes(term)) score += 5;
+        });
+
+        return {
+            module,
+            score,
+            snippet: findSearchSnippet(indexed?.content || "", rawQuery)
+        };
+    }).filter(Boolean).sort((left, right) => right.score - left.score);
 
     contentViewport.innerHTML = `
         <section>
             <div class="page-header">
                 <div>
                     <div class="eyebrow">Search</div>
-                    <h1>Results for “${escapeHtml(query.trim())}”</h1>
+                    <h1>Results for “${escapeHtml(rawQuery)}”</h1>
                     <p>${matches.length} ${matches.length === 1 ? "match" : "matches"} found.</p>
                 </div>
             </div>
-            ${cardsGrid(matches)}
+            ${matches.length ? `
+                <div class="search-results">
+                    ${matches.map(({ module, snippet }) => `
+                        <article class="search-result-card" data-module-card="${escapeHtml(module.id)}" tabindex="0">
+                            <div class="search-result-meta">
+                                <span class="category-badge">${escapeHtml(getCategory(module.category)?.name || "Knowledge")}</span>
+                            </div>
+                            <h3>${highlightSearchTerms(module.title, terms)}</h3>
+                            ${snippet ? `<p class="search-snippet">${snippet}</p>` : ""}
+                        </article>
+                    `).join("")}
+                </div>
+            ` : `<div class="empty-state">No knowledge notes found for “${escapeHtml(rawQuery)}”.</div>`}
         </section>
     `;
 }
@@ -582,7 +713,10 @@ document.getElementById("mobile-menu").addEventListener("click", () => {
 });
 
 searchInput.addEventListener("input", () => {
-    renderSearchResults(searchInput.value);
+    window.clearTimeout(searchTimer);
+    searchTimer = window.setTimeout(() => {
+        renderSearchResults(searchInput.value);
+    }, 120);
 });
 
 document.addEventListener("keydown", (event) => {
@@ -756,6 +890,7 @@ document.getElementById("note-form").addEventListener("submit", (event) => {
         moduleEntry,
         ...library.modules.filter((item) => item.id !== note.id)
     ];
+    buildFullTextIndex();
     renderKnowledge();
 });
 
@@ -790,6 +925,7 @@ async function initialize() {
         return;
     }
 
+    await buildFullTextIndex();
     setTheme(document.documentElement.dataset.theme || "light");
     if (localStorage.getItem("knowledge-sidebar-collapsed") === "true") {
         appShell.classList.add("sidebar-collapsed");

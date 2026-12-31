@@ -11,6 +11,7 @@ A modular static reference library for technical knowledge and learning notes.
 - `content/devops/` - DevOps knowledge modules
 - Personal Markdown notes created with Quick Add are stored locally in browser storage
 - Repository-backed Markdown notes can be added under `content/notes/` and registered in `content/index.json`
+- Global search indexes titles, tags, categories, and full note content with highlighted result snippets
 
 ## Run locally
 
