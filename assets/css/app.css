@@ -704,6 +704,11 @@ button {
     gap: 8px;
 }
 
+.danger-btn {
+    color: #dc2626;
+    border-color: rgba(220, 38, 38, 0.28);
+}
+
 .markdown-document {
     height: auto;
     max-width: 860px;

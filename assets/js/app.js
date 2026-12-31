@@ -499,6 +499,7 @@ async function loadModule(moduleId) {
                             ★ ${isFavorite ? "Saved" : "Favorite"}
                         </button>
                         <button class="secondary-btn" type="button" data-edit-note="${escapeHtml(customNote.id)}">Edit</button>
+                        <button class="secondary-btn danger-btn" type="button" data-delete-note="${escapeHtml(customNote.id)}">Delete</button>
                     </div>
                 </div>
                 <div class="eyebrow">${escapeHtml(getCategory(customNote.category)?.name || "Personal")}</div>
@@ -794,6 +795,9 @@ contentViewport.addEventListener("click", (event) => {
         localStorage.removeItem("knowledge-favorites");
         localStorage.removeItem("knowledge-recent");
         localStorage.removeItem("knowledge-notes");
+        library.modules = library.modules.filter((item) => !item.custom);
+        fullTextIndex = new Map();
+        buildFullTextIndex();
         renderSettings();
     }
 });
@@ -898,6 +902,28 @@ contentViewport.addEventListener("click", (event) => {
     const editButton = event.target.closest("[data-edit-note]");
     if (editButton) {
         openNoteEditor(editButton.dataset.editNote);
+        return;
+    }
+
+    const deleteButton = event.target.closest("[data-delete-note]");
+    if (deleteButton) {
+        const noteId = deleteButton.dataset.deleteNote;
+        const note = getCustomNote(noteId);
+        if (!note) return;
+        if (!window.confirm(`Delete "${note.title}"?`)) return;
+
+        const remainingNotes = readCustomNotes().filter((item) => item.id !== noteId);
+        writeStoredList("knowledge-notes", remainingNotes);
+
+        const favorites = readStoredList("knowledge-favorites").filter((id) => id !== noteId);
+        writeStoredList("knowledge-favorites", favorites);
+
+        const recent = readStoredList("knowledge-recent").filter((id) => id !== noteId);
+        writeStoredList("knowledge-recent", recent);
+
+        library.modules = library.modules.filter((item) => item.id !== noteId);
+        fullTextIndex.delete(noteId);
+        renderKnowledge();
     }
 });
 

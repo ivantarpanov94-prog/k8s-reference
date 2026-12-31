@@ -56,8 +56,11 @@ git add README.md</pre>
             <pre># Delete and stage removal:
 git rm unwanted-file.txt
 
-# Or if already deleted locally, stage all deletions:
-git add -u</pre>
+# Stage deletions for files already removed locally:
+git add -u
+
+# Untrack a file but keep it in the working directory:
+git rm --cached unwanted-file.txt</pre>
         </li>
     </ul>
 </div>
@@ -124,4 +127,64 @@ git log --oneline
 
 # Create a new commit that reverses the specified commit:
 git revert <commit-id></pre>
+</div>
+
+<!-- 8. Starting a New Project in VS Code -->
+<div class="deep-dive-card" style="background-color: #f8fafc; border: 1.5px solid #cbd5e1; margin-bottom: 18px;">
+    <h4 style="color: var(--primary); border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 12px;">🚀 8. Starting a New Project in VS Code with GitLab</h4>
+    <p style="font-size: 14px; margin-bottom: 10px;">Create the GitLab repository first if you want a remote backup and collaboration from the beginning.</p>
+    <ul class="card-list" style="margin-bottom: 12px;">
+        <li><strong>Create an SSH key:</strong> Use <code>ed25519</code> unless an organization requires another key type.
+            <pre>ssh-keygen -t ed25519 -C "your-email@example.com"
+
+# Test the public/private key setup:
+ssh -T git@gitlab.com</pre>
+        </li>
+        <li><strong>Add the public key to GitLab:</strong> Copy the contents of <code>~/.ssh/id_ed25519.pub</code>, then open GitLab <strong>User menu → Preferences → SSH Keys</strong>. Add the key and keep the private key secret.
+        </li>
+        <li><strong>Create the local project:</strong> Open a terminal in VS Code and initialize the repository.
+            <pre>mkdir my-project
+cd my-project
+code .
+
+git init
+git branch -M main
+git add .
+git commit -m "chore: initial project setup"</pre>
+        </li>
+        <li><strong>Connect to GitLab and push:</strong> Copy the SSH clone URL from GitLab, such as <code>git@gitlab.com:group-name/project-name.git</code>.
+            <pre>git remote add origin git@gitlab.com:group-name/project-name.git
+git remote -v
+git push -u origin main</pre>
+        </li>
+        <li><strong>Using VS Code UI:</strong> Open the Command Palette with <code>Ctrl+Shift+P</code>, run <strong>Git: Clone</strong>, enter the SSH URL, and choose a local folder.
+        </li>
+    </ul>
+</div>
+
+<!-- 9. Rejoining an Existing Repository -->
+<div class="deep-dive-card" style="background-color: #f8fafc; border: 1.5px solid #cbd5e1; margin-bottom: 18px;">
+    <h4 style="color: var(--primary); border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 12px;">🔄 9. Rejoining an Existing Repository</h4>
+    <p style="font-size: 14px; margin-bottom: 10px;">Clone once on a new machine. Use the following workflow when the repository already exists locally.</p>
+    <pre># Clone an existing repository for the first time:
+git clone git@gitlab.com:group-name/project-name.git
+cd project-name
+
+# Verify repository and remotes:
+git status
+git remote -v
+
+# Update the current branch safely:
+git fetch origin
+git pull --ff-only origin main
+
+# Switch to a feature branch and keep it current:
+git switch feature/my-change
+git fetch origin
+git rebase origin/main</pre>
+    <ul class="card-list" style="margin-bottom: 12px;">
+        <li><strong>Before work:</strong> Check <code>git status</code>, then update the branch you plan to use.</li>
+        <li><strong>If there are local changes:</strong> Commit or stash them before switching branches or rebasing. Use <code>git stash push -m "work in progress"</code> and restore with <code>git stash pop</code>.</li>
+        <li><strong>Do not confuse <code>fetch</code> and <code>pull</code>:</strong> <code>fetch</code> downloads remote refs without changing your working branch; <code>pull</code> fetches and integrates the configured branch.</li>
+    </ul>
 </div>

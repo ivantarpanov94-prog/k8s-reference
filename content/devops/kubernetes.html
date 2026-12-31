@@ -87,7 +87,9 @@
     </div>
 
     <!-- CORE SECTION: Cluster Architecture -->
-    <h3 class="section-title">Cluster Architecture: Master vs. Worker</h3>
+    <h3 class="section-title">Cluster Architecture: Control Plane vs. Worker</h3>
+
+    <p style="font-size:14px;color:var(--text-muted);margin-bottom:14px;"><strong>Terminology:</strong> <code>Control Plane</code> is the current name for the cluster-management components historically described as the <code>Master Node</code>. Modern clusters may run control-plane components across several nodes.</p>
 
     <div class="summary-flex" style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
         <div class="summary-box summary-master" style="flex: 1; min-width: 280px; border-radius: 8px; padding: 15px; background-color: var(--control-plane-bg); border: 1.5px solid var(--control-plane-border);">
@@ -109,7 +111,7 @@
             <ul style="padding-left:18px;font-size:13px;margin-top:5px;margin-bottom:0;">
                 <li><strong>Kubelet:</strong> The "captain on ship"—manages container lifecycle and reports status back to Kube API Server.</li>
                 <li><strong>Kube Proxy:</strong> Manages networking rules for seamless communication between containers and external traffic.</li>
-                <li><strong>Container Runtime:</strong> Executes containers on host system (e.g., containerd, CRI-O, Docker).</li>
+                <li><strong>Container Runtime:</strong> Executes containers through the CRI. Common runtimes are <code>containerd</code> and <code>CRI-O</code>; Docker Engine requires a CRI adapter such as <code>cri-dockerd</code> in legacy setups.</li>
             </ul>
         </div>
     </div>
@@ -138,7 +140,7 @@
             <li><strong>Architectural Hub:</strong> Coordinates communication across Kubelets, the Scheduler, Controller Manager, and external controllers.</li>
             <li><strong>Security Pipeline:</strong> Enforces security mechanisms on every request through three sequential gates: <strong>Authentication</strong>, <strong>Authorization</strong> (RBAC), and <strong>Admission Control</strong>.</li>
             <li><strong>Scaling & Performance:</strong> Designed to scale horizontally. Multiple instances run stateless behind a load balancer to handle high traffic demands and ensure high availability.</li>
-            <li><strong>Versioning & Updates:</strong> Supports concurrent API versioning (e.g., <code>v1</code>, <code>v1beta1</code>) to allow smooth rolling upgrades and backward compatibility without service disruption.</li>
+            <li><strong>Versioning & Updates:</strong> Supports concurrent API versions and API groups. Stable and beta forms can coexist while resources follow their own deprecation lifecycle; do not treat <code>v1beta1</code> as universally available.</li>
         </ul>
     </div>
 
@@ -146,7 +148,7 @@
         <h4 class="card-header-controller">⚙️ kube-controller-manager Deep Dive</h4>
         <ul class="card-list">
             <li><strong>Role in Kubernetes:</strong> Manages various background control loops (controllers) that continuously regulate and drive the actual state of the cluster to match the desired state.</li>
-            <li><strong>Stateless State Management:</strong> Does not hold internal state or metadata; instead, it reads the intended state from <code>etcd</code> via the <code>kube-apiserver</code> and issues modifications to align the system.</li>
+            <li><strong>Stateless State Management:</strong> Does not hold a separate authoritative copy of cluster state. It reads objects through the <code>kube-apiserver</code>, computes reconciliation, and submits updates back through the API.</li>
             <li><strong>Key Controller Functions:</strong>
                 <ul style="padding-left:18px;margin-top:4px;margin-bottom:4px;">
                     <li><strong>Node Controller:</strong> Monitors node health via heartbeats, taking corrective action if nodes become unreachable.</li>
@@ -180,9 +182,9 @@
         <ul class="card-list">
             <li><strong>Role & Primary Node Agent:</strong> Runs as an essential agent on every worker node in the cluster, responsible for managing the entire lifecycle of local Pods and containers.</li>
             <li><strong>Pod Specification (PodSpec) Execution:</strong> Continuously fetches PodSpec definitions from the <code>kube-apiserver</code> and takes corrective actions to ensure running container states strictly match desired specs.</li>
-            <li><strong>Container Runtime Interface (CRI):</strong> Interacts directly with the underlying Container Runtime (e.g., <code>containerd</code>, <code>CRI-O</code>, <code>Docker</code>) to issue create, start, stop, and destroy commands.</li>
+            <li><strong>Container Runtime Interface (CRI):</strong> Interacts with a CRI-compatible runtime such as <code>containerd</code> or <code>CRI-O</code> to issue create, start, stop, and remove commands.</li>
             <li><strong>Node Registration & Capacity Reporting:</strong> Registers host node details (CPU/Memory capacity, availability, labels) with the API server so the Scheduler can make informed placement decisions.</li>
-            <li><strong>Health Monitoring & Probes:</strong> Executes periodic liveness, readiness, and startup health checks, reporting node and pod status metrics continuously back to the Master node.</li>
+            <li><strong>Health Monitoring & Probes:</strong> Executes liveness, readiness, and startup probes. Liveness can restart a container, readiness controls endpoint availability, and startup gates probe execution until startup succeeds.</li>
         </ul>
     </div>
 
@@ -191,7 +193,7 @@
         <ul class="card-list">
             <li><strong>Role & Traffic Management:</strong> Runs as a network daemon on every worker node, maintaining packet routing and filtering rules to handle network traffic directed toward Kubernetes Services.</li>
             <li><strong>Service Abstraction & IP Stability:</strong> Solves ephemeral Pod IP changes by providing stable virtual IPs (ClusterIPs/NodePorts), dynamically mapping Service IPs to active backend Pod endpoints.</li>
-            <li><strong>Traffic Forwarding Engines:</strong> Leverages host network packet filtering mechanisms—primarily <code>iptables</code> or high-performance <code>IPVS</code>—to load balance and route incoming requests automatically.</li>
+            <li><strong>Traffic Forwarding Engines:</strong> Uses a mode supported by the Kubernetes release, commonly <code>iptables</code>, <code>IPVS</code>, or <code>nftables</code>, to implement Service routing and load balancing.</li>
             <li><strong>Continuous State Watching:</strong> Watches the <code>kube-apiserver</code> for Service and Endpoint/EndpointSlice creations or updates, keeping node networking rules synchronized in real time.</li>
             <li><strong>Scope Clarification:</strong> Manages routing to <strong>Services</strong>; it does not handle direct Pod-to-Pod overlay container networking (which is handled by the CNI plugin like Calico or Flannel).</li>
         </ul>
@@ -205,7 +207,7 @@
             <li><strong>Multi-Container Patterns:</strong> Supports running secondary sidecar/helper processes (e.g., log shippers, proxies) alongside primary application containers within a single Pod boundaries.</li>
             <li><strong>Ephemeral Lifecycle:</strong> Pods are non-permanent; Kubernetes continuously orchestrates their creation, destruction, scaling, and rescheduling based on target controller replicas.</li>
             <li><strong>Resource Limits & Scheduling:</strong> Defines precise CPU and Memory Requests (minimum guaranteed) and Limits (maximum allowed), driving informed scheduling choices by the <code>kube-scheduler</code>.</li>
-            <li><strong>Health Monitoring:</strong> Monitored continuously by Kubelet through Liveness and Readiness probes to automatically restart failed containers or remove unready pods from Service routing.</li>
+            <li><strong>Health Monitoring:</strong> Kubelet runs configured startup, liveness, and readiness probes. Readiness affects whether a Pod receives traffic; it does not necessarily restart a container or delete the Pod.</li>
         </ul>
     </div>
 </div>
