@@ -4,21 +4,76 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Personal Knowledge Hub</title>
+    <meta name="description" content="A personal technical knowledge library">
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem("knowledge-theme");
+            const theme = savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
     <link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body>
-    <div class="container">
-        <h2>Personal Knowledge Hub</h2>
-        <p class="page-description">
-            Switch between learning topics below. Your notes stay modular and easy to expand.
-        </p>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <span class="brand-mark">PK</span>
+                <span class="brand-name">Knowledge Hub</span>
+            </div>
 
-        <nav class="nav-bar" aria-label="Knowledge topics">
-            <button class="nav-btn active" id="btn-kubernetes" data-module="kubernetes">Kubernetes</button>
-            <button class="nav-btn" id="btn-git" data-module="git">Git Version Control</button>
-        </nav>
+            <button class="sidebar-collapse" id="sidebar-collapse" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">
+                <span aria-hidden="true">‹</span>
+            </button>
 
-        <main id="content-viewport" aria-live="polite"></main>
+            <nav class="sidebar-nav" aria-label="Primary navigation">
+                <button class="side-link active" type="button" data-view="dashboard">
+                    <span class="nav-icon" aria-hidden="true">⌂</span>
+                    <span>Dashboard</span>
+                </button>
+                <button class="side-link" type="button" data-view="knowledge">
+                    <span class="nav-icon" aria-hidden="true">▦</span>
+                    <span>All Knowledge</span>
+                </button>
+                <button class="side-link" type="button" data-view="categories">
+                    <span class="nav-icon" aria-hidden="true">◇</span>
+                    <span>Categories</span>
+                </button>
+                <button class="side-link" type="button" data-view="favorites">
+                    <span class="nav-icon" aria-hidden="true">★</span>
+                    <span>Favorites</span>
+                </button>
+                <button class="side-link" type="button" data-view="recent">
+                    <span class="nav-icon" aria-hidden="true">◷</span>
+                    <span>Recent Notes</span>
+                </button>
+                <button class="side-link" type="button" data-view="settings">
+                    <span class="nav-icon" aria-hidden="true">⚙</span>
+                    <span>Settings</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Local library</span>
+            </div>
+        </aside>
+
+        <main class="main-area">
+            <header class="topbar">
+                <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation">☰</button>
+                <div class="search-wrap">
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <input id="global-search" type="search" autocomplete="off" placeholder="Search your knowledge…" aria-label="Search your knowledge">
+                    <kbd>/</kbd>
+                </div>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
+                    <span id="theme-icon" aria-hidden="true">☾</span>
+                </button>
+            </header>
+
+            <div class="content-area" id="content-viewport" aria-live="polite"></div>
+        </main>
     </div>
 
     <script src="assets/js/app.js"></script>

@@ -1,0 +1,27 @@
+{
+  "categories": [
+    {
+      "id": "devops",
+      "name": "DevOps",
+      "description": "Infrastructure, version control, and operational workflows"
+    }
+  ],
+  "modules": [
+    {
+      "id": "kubernetes",
+      "title": "Kubernetes",
+      "description": "Cluster architecture, control plane components, workloads, networking, and practical reference notes.",
+      "category": "devops",
+      "path": "content/devops/kubernetes.html",
+      "tags": ["kubernetes", "k8s", "pods", "cluster", "container", "networking", "scheduler"]
+    },
+    {
+      "id": "git",
+      "title": "Git",
+      "description": "Repository setup, branching, rebasing, conflicts, history inspection, and rollback workflows.",
+      "category": "devops",
+      "path": "content/devops/git.html",
+      "tags": ["git", "github", "branch", "merge", "rebase", "commit", "version control"]
+    }
+  ]
+}

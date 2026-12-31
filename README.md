@@ -7,6 +7,7 @@ A modular static reference library for technical knowledge and learning notes.
 - `index.html` - application shell and navigation
 - `assets/css/` - shared styles
 - `assets/js/` - application logic
+- `content/index.json` - knowledge library registry
 - `content/devops/` - DevOps knowledge modules
 
 ## Run locally
