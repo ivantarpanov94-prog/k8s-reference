@@ -726,6 +726,18 @@ button {
     cursor: pointer;
 }
 
+.module-back-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+}
+
+.module-back-links .back-btn {
+    min-height: 36px;
+    padding: 5px 8px;
+}
+
 .module-toolbar .favorite-btn {
     position: static;
     width: auto;

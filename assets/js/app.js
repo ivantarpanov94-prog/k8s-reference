@@ -287,6 +287,25 @@ function getCategory(categoryId) {
     return library.categories.find((category) => category.id === categoryId);
 }
 
+function renderCategory(categoryId) {
+    const category = getCategory(categoryId);
+    const modules = library.modules.filter((module) => module.category === categoryId);
+
+    contentViewport.innerHTML = `
+        <section>
+            <div class="page-header">
+                <div>
+                    <div class="eyebrow">Category</div>
+                    <h1>${escapeHtml(category?.name || "Knowledge")}</h1>
+                    <p>${modules.length} ${modules.length === 1 ? "note" : "notes"} available.</p>
+                </div>
+                <button class="primary-btn" type="button" data-view-action="categories">All Categories</button>
+            </div>
+            ${cardsGrid(modules)}
+        </section>
+    `;
+}
+
 function moduleCard(module) {
     const favorites = readStoredList("knowledge-favorites");
     const isFavorite = favorites.includes(module.id);
@@ -315,6 +334,17 @@ function cardsGrid(modules) {
         return `<div class="empty-state">No knowledge notes found.</div>`;
     }
     return `<div class="cards-grid">${modules.map(moduleCard).join("")}</div>`;
+}
+
+function moduleBackButtons(module) {
+    const category = getCategory(module.category);
+    return `
+        <nav class="module-back-links" aria-label="Knowledge navigation">
+            <button class="back-btn" type="button" data-category-action="${escapeHtml(module.category)}">← ${escapeHtml(category?.name || "Category")}</button>
+            <button class="back-btn" type="button" data-view-action="categories">All Categories</button>
+            <button class="back-btn" type="button" data-view-action="knowledge">All Knowledge</button>
+        </nav>
+    `;
 }
 
 function renderDashboard() {
@@ -494,7 +524,7 @@ async function loadModule(moduleId) {
         contentViewport.innerHTML = `
             <section class="module-view">
                 <div class="module-toolbar">
-                    <button class="back-btn" type="button" data-view-action="knowledge">← All Knowledge</button>
+                    ${moduleBackButtons(customNote)}
                     <div class="module-actions">
                         <button class="favorite-btn${isFavorite ? " active" : ""}" type="button"
                             data-favorite="${escapeHtml(customNote.id)}"
@@ -535,7 +565,7 @@ async function loadModule(moduleId) {
         contentViewport.innerHTML = `
             <section class="module-view">
                 <div class="module-toolbar">
-                    <button class="back-btn" type="button" data-view-action="knowledge">← All Knowledge</button>
+                    ${moduleBackButtons(module)}
                     <button class="favorite-btn${isFavorite ? " active" : ""}" type="button"
                         data-favorite="${escapeHtml(module.id)}"
                         aria-label="${isFavorite ? "Remove from favorites" : "Add to favorites"}">
@@ -757,20 +787,13 @@ contentViewport.addEventListener("click", (event) => {
     const categoryCard = event.target.closest("[data-category]");
     if (categoryCard) {
         const categoryId = categoryCard.dataset.category;
-        const modules = library.modules.filter((module) => module.category === categoryId);
-        contentViewport.innerHTML = `
-            <section>
-                <div class="page-header">
-                    <div>
-                        <div class="eyebrow">Category</div>
-                        <h1>${escapeHtml(getCategory(categoryId)?.name || "Knowledge")}</h1>
-                        <p>${modules.length} ${modules.length === 1 ? "note" : "notes"} available.</p>
-                    </div>
-                    <button class="primary-btn" type="button" data-view-action="categories">All categories</button>
-                </div>
-                ${cardsGrid(modules)}
-            </section>
-        `;
+        renderCategory(categoryId);
+        return;
+    }
+
+    const categoryAction = event.target.closest("[data-category-action]");
+    if (categoryAction) {
+        renderCategory(categoryAction.dataset.categoryAction);
         return;
     }
 
