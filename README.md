@@ -24,6 +24,14 @@ python -m http.server 8000
 
 Then open `http://localhost:8000`.
 
+## GitHub Pages
+
+The repository includes a GitHub Actions workflow that deploys the static site to GitHub Pages after every push to `main`.
+
+GitHub Pages URL:
+
+`https://ivantarpanov94-prog.github.io/k8s-reference/`
+
 ## Build the knowledge registry
 
 Add `.md` or `.html` files under `content/`, then regenerate `content/index.json`:
